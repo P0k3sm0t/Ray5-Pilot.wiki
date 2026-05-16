@@ -71,10 +71,13 @@ After entering the camera URL:
 ## Calibrate the overlay
 
 Use **Calibrate Overlay** from the dashboard camera card.
+<a href="https://github.com/user-attachments/assets/91ec5a45-61dc-4196-882d-2795090000a8">
+  <img src="https://github.com/user-attachments/assets/91ec5a45-61dc-4196-882d-2795090000a8" width="420" alt="Ray5 Pilot camera overlay calibration demo with centered points">
+</a>
 
 General calibration steps:
 
-1. Place a known-size grid, square, or calibration target on the laser bed.
+1. Place a known-size grid, square, place some thing at all 4 corners, or calibration target on the laser bed.
 2. Make sure the camera can see the full area you want to use.
 3. Open the calibration page.
 4. Select the calibration points as accurately as possible.
