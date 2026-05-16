@@ -32,9 +32,6 @@ Current Settings page cards:
 <a href="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c">
   <img src="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c" width="420" alt="Ray5 Pilot settings screenshot">
 </a>
-
-If you are adding this page to GitHub Wiki, upload or attach the Settings page screenshot and replace the image path with the GitHub image URL if needed.
-
 ---
 
 ## Important Safety Notes
