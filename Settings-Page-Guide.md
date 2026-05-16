@@ -32,7 +32,6 @@ Current Settings page cards:
 <a href="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c">
   <img src="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c" width="420" alt="Ray5 Pilot settings screenshot">
 </a>
----
 
 ## Important Safety Notes
 
