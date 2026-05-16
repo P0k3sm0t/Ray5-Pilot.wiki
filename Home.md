@@ -23,7 +23,7 @@ This guide covers:
 - Testing alignment with a grid
 - Using the processed overlay image as a reference in laser software
 
-[Open the Camera Overlay Setup Guide](Camera-Overlay-Setup-Guide)
+[Open the Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
 
 ## Planned Wiki Topics
 
