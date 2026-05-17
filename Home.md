@@ -4,7 +4,7 @@ Welcome to the Ray5 Pilot Wiki.
 
 This wiki contains setup guides, feature notes, troubleshooting help, and workflow instructions for using Ray5 Pilot with a Longer Ray5 laser engraver.
 
-Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style HTTP/WebSocket interface. It includes dashboard controls, camera overlay tools, timelapse support, SD file management, machine settings, and workflow helpers for compatible laser software.
+Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style HTTP/WebSocket interface. It includes dashboard controls, camera overlay tools, timelapse support, SD file management, machine settings, update tools, and workflow helpers for compatible laser software.
 
 ---
 
@@ -21,9 +21,14 @@ This guide covers:
 - First-time Settings configuration
 - Ray5 network setup
 - Camera setup
+- Dashboard overview
+- Manual Controls
 - Imported Jobs
+- SD Card Files
+- Timelapse
 - Camera Overlay
 - Machine Settings
+- Live Console
 - Basic troubleshooting
 
 [Open the Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Setup-and-Usage-Guide)
@@ -68,6 +73,94 @@ This guide covers:
 
 ---
 
+### SD Card Files Guide
+
+Use this guide to manage files stored on the Ray5 SD card from the Dashboard.
+
+This guide covers:
+
+- Refreshing the SD file list
+- Uploading files to SD
+- Starting files from SD
+- Deleting SD files
+- SD Files settings
+- Filename length notes
+- Timelapse behavior with SD Start
+- Troubleshooting SD file list, upload, start, and delete problems
+
+[Open the SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
+
+---
+
+### Timelapse Card Guide
+
+Use this guide to understand the Dashboard Timelapse card and timelapse capture behavior.
+
+This guide covers:
+
+- Manual timelapse start/stop
+- Job-based timelapse behavior
+- Timelapse file list usage
+- Playing saved timelapses
+- Deleting timelapse files
+- Timelapse output/session folders
+- MP4 creation with ffmpeg
+- Troubleshooting timelapse capture and playback
+
+[Open the Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
+
+---
+
+### Status Card Guide
+
+Use this guide to understand the Dashboard Status card and System Check section.
+
+This guide covers:
+
+- Ray5 state
+- PAGEID
+- X/Y position
+- WCO
+- Feed and laser values
+- Alarm and job state
+- Connection status
+- Status source and coordinate source
+- Ray5 Pilot version display
+- Startup update status display
+- System Check items
+- Status troubleshooting
+
+[Open the Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
+
+---
+
+### Settings Page Guide
+
+Use this guide to understand every card and setting on the Settings / Setup page.
+
+This guide covers:
+
+- Ray5 Network
+- Web UI
+- Camera
+- Camera Processing / Deskew
+- Camera Overlay Alignment
+- Imported Jobs
+- Framing
+- Manual Controls
+- SD Files
+- Timelapse
+- Upload
+- Job Control
+- Status / Live Status
+- Live Console
+- Safety
+- GitHub / Support
+
+[Open the Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
+
+---
+
 ### Machine Settings Usage Guide
 
 Use this guide before reading, backing up, or changing Ray5/GRBL controller settings.
@@ -85,6 +178,47 @@ This guide covers:
 - Machine Settings safety warnings
 
 [Open the Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+
+---
+
+### Live Console Guide
+
+Use this guide to understand what can and cannot be sent from the Dashboard Live Console.
+
+This guide covers:
+
+- Safe diagnostic commands
+- Motion commands
+- Laser-off commands
+- Alarm and reset commands
+- Laser-on command warnings
+- Commands to avoid
+- Safer UI alternatives
+- Troubleshooting console responses
+- Good console habits
+
+[Open the Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+
+---
+
+### Update Guide
+
+Use this guide to update Ray5 Pilot using either the built-in update workflow or manual source ZIP workflow.
+
+This guide covers:
+
+- Check for Updates
+- Download Latest Source
+- Update Ray5 Pilot
+- Built-in updater flow
+- Preserved files and folders
+- Allowlisted update files
+- Update backups and logs
+- Manual update workflow
+- Testing update detection
+- Troubleshooting update failures
+
+[Open the Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
 
 ---
 
@@ -110,7 +244,7 @@ This guide covers:
 
 ### Troubleshooting Guide
 
-Use this guide when something does not connect, load, move, upload, or behave as expected.
+Use this guide when something does not connect, load, move, upload, update, or behave as expected.
 
 This guide covers:
 
@@ -124,6 +258,7 @@ This guide covers:
 - Timelapse troubleshooting
 - Machine Settings troubleshooting
 - Manual Controls troubleshooting
+- Update troubleshooting
 - Config and browser cache problems
 - Safe recovery steps
 
@@ -133,14 +268,20 @@ This guide covers:
 
 ## Recommended Reading Order
 
-If you are new to Ray5 Pilot, use this order:
+If you are new to Ray5 Pilot, start here:
 
-1. [Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Ray5-Pilot-Setup-and-Usage-Guide)
-2. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
-3. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Ray5-Pilot-Imported-Jobs-and-Watched-Folder-Guide)
-4. [Using Ray5 Pilot With Different Laser Software Workflows](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
-5. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Ray5-Pilot-Machine-Settings-Usage-Guide)
-6. [Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
+1. [Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Setup-and-Usage-Guide)
+2. [Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
+3. [Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
+4. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
+5. [SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
+6. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+7. [Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
+8. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+9. [Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+10. [Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
+11. [Using Ray5 Pilot With Different Laser Software Workflows](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
+12. [Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
 
 ---
 
