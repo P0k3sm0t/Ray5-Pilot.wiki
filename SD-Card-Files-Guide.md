@@ -19,6 +19,8 @@ Before starting a file from the SD Card Files card:
 - Use Frame or a safe preview workflow when possible.
 - Keep eye protection, enclosure, ventilation, air assist, and fire safety in place.
 - Never leave the laser unattended.
+- SD auto-refresh pauses during active/busy states such as Run, Hold, Jog, Door, and communication-loss safety lockout.
+- Manual Refresh remains available, but the Ray5 may not respond while the controller is busy.
 
 Deleting SD files is permanent for the selected files on the Ray5 SD card. Confirm your selection before deleting.
 
@@ -166,6 +168,13 @@ Examples:
 If Ray5 Pilot starts before the laser is powered on, the SD Card Files list can update after the Ray5 becomes reachable.
 
 Ray5 Pilot also has logic to trigger SD refresh when the system check changes from offline/unreachable to reachable.
+
+## SD Auto-Refresh During Active Jobs
+
+Ray5 Pilot can automatically refresh the SD Card Files list based on the setting:
+
+```text
+Settings → SD Files → Auto refresh seconds
 
 ---
 
@@ -596,6 +605,31 @@ Fixes:
 - Enable auto-shortening for long names.
 - Delete old duplicate test files.
 - Confirm the selected filename before pressing Start.
+
+If the SD Card Files Guide has a troubleshooting section, add this:
+
+```markdown
+### SD Card Files Says Busy or Does Not Auto-Refresh
+
+If the Ray5 is running, paused, jogging, in Door state, or in communication-loss safety lockout, SD auto-refresh may be paused.
+
+This is expected behavior.
+
+Check:
+
+- whether the Ray5 is currently running a job
+- whether the Ray5 is paused or holding
+- whether the Status card shows communication-loss safety lockout
+- whether SD Files auto-refresh seconds is set to `0`
+- whether the Ray5 is reachable on the network
+
+Recommended steps:
+
+1. Wait for the Ray5 to return to `Idle`.
+2. Verify the Ray5 screen.
+3. Clear communication-loss safety lockout if it is active and the machine is safe.
+4. Click **Refresh** manually.
+5. If needed, restart Ray5 Pilot or power-cycle the Ray5 after confirming it is safe.
 
 ---
 
