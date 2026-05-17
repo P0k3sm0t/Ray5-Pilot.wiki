@@ -54,6 +54,9 @@ Important safety controls include:
 - Manual Controls Stop Job
 - Status card alarm/laser state
 - Machine Settings warnings
+- If communication is lost during a possible active job, verify the Ray5 screen and machine state before clearing the safety lockout.
+- Ray5 Pilot does not automatically send laser-on, resume, or test-fire commands after reconnecting.
+- Communication-loss lockout pauses automatic SD refresh and system-check SD probing until the user verifies the machine state.
 
 ---
 
@@ -70,6 +73,87 @@ Test fire duration (ms)
 ```
 
 The Safety card also includes reminders that Test Fire emits laser light and requires eye/fire safety.
+
+---
+
+## Communication-Loss Safety Lockout
+
+Ray5 Pilot includes a communication-loss safety lockout for situations where the app loses communication with the Ray5 while a job may still be active.
+
+This can happen during:
+
+- Wi-Fi dropout
+- Ray5 WebSocket timeout
+- Ray5 HTTP timeout
+- network extender reconnect
+- Ray5 temporarily becoming unreachable
+- laptop/network reconnect during a running job
+
+The lockout is intentionally conservative. If Ray5 Pilot cannot safely confirm the machine state after a communication loss, it requires the user to verify the Ray5 screen and machine state before normal automatic behavior resumes.
+
+### When the Lockout Can Appear
+
+Ray5 Pilot may enter communication-loss safety lockout if communication is lost while:
+
+- a job was recently started from Imported Jobs
+- a job was recently started from SD Card Files
+- the last known state was `Run`
+- the last known state was `Hold`
+- the last known state was `Jog`
+- the Ray5 status becomes stale during a possible active job
+- the Ray5 becomes unreachable before Ray5 Pilot confirms the machine returned to `Idle`
+
+### What Ray5 Pilot Does During Lockout
+
+During communication-loss safety lockout:
+
+- automatic SD Card Files refresh is paused
+- system-check SD probing is skipped
+- status/WebSocket reconnect attempts continue
+- manual Stop Job remains available
+- safety-related controls remain available
+- Ray5 Pilot does not automatically resume the job
+- Ray5 Pilot does not automatically start a job
+- Ray5 Pilot does not automatically send Test Fire
+- Ray5 Pilot does not automatically send laser-on commands such as `M3` or `M4`
+
+Ray5 Pilot also does **not** automatically send `M5` during this lockout. The user must verify the actual machine state and use the correct control if needed.
+
+### What You Should Do
+
+If communication-loss safety lockout appears:
+
+1. Go to the Ray5.
+2. Check the Ray5 screen.
+3. Check whether the laser is still firing.
+4. Check whether the machine is paused, running, idle, alarmed, or disconnected.
+5. Use the Ray5 screen controls or Ray5 Pilot safety controls if needed.
+6. Confirm the laser is off and the machine is safe.
+7. Clear the safety lockout only after verifying the machine state.
+
+### Clear Safety Lockout
+
+The **Clear Safety Lockout** button only clears the Ray5 Pilot warning state.
+
+It does not send machine commands.
+
+It does not:
+
+- stop the job
+- start the job
+- resume the job
+- pause the job
+- turn the laser on
+- run Test Fire
+- send `M5`
+
+Only use **Clear Safety Lockout** after physically checking the machine and confirming it is safe to continue using Ray5 Pilot.
+
+### Why This Matters
+
+During a communication loss, the Ray5 controller may still be running independently even though Ray5 Pilot cannot see live status updates.
+
+The safety lockout prevents Ray5 Pilot from immediately resuming automatic behavior after reconnecting. This helps avoid confusion after Wi-Fi or controller communication issues.
 
 ---
 
@@ -148,6 +232,12 @@ up to 5000 ms
 ```
 
 Use short durations when testing.
+
+### Test Fire and Communication Loss
+
+Ray5 Pilot will not automatically run Test Fire after reconnecting from a communication loss.
+
+If communication-loss safety lockout is active, verify the Ray5 screen and machine state before using Test Fire or any other laser-control action.
 
 ---
 
