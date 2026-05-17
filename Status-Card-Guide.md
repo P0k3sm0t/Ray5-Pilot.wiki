@@ -452,7 +452,7 @@ The Dashboard Status card does not install updates.
 Actual update controls remain in:
 
 ```text
-Settings → GitHub / Support
+Settings → Support
 ```
 
 ### How the Startup Check Works
@@ -488,7 +488,7 @@ Possible causes:
 You can still use:
 
 ```text
-Settings → GitHub / Support → Check for Updates
+Settings → Support → Check for Updates
 ```
 
 to manually check again.
@@ -810,7 +810,7 @@ Run **Test Camera** from Settings or trigger a real camera snapshot/live stream 
 Open:
 
 ```text
-Settings → GitHub / Support
+Settings → Support
 ```
 
 Then use:
