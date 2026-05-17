@@ -1,373 +1,414 @@
-# Ray5 Pilot Launcher Options Guide
+# Ray5 Pilot Wiki
 
-This guide explains the different ways to start Ray5 Pilot, including manual Python launch, BAT launcher files, and the optional `Ray5 Pilot.exe` launcher.
+Welcome to the Ray5 Pilot Wiki.
 
-Ray5 Pilot is a local Flask web controller. The launcher options are only ways to start the app more easily. They do not replace Python, the project files, or the required dependencies unless a future full installer is created.
+This wiki contains setup guides, feature notes, troubleshooting help, and workflow instructions for using Ray5 Pilot with a Longer Ray5 laser engraver.
+
+Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style HTTP/WebSocket interface. It includes dashboard controls, camera overlay tools, timelapse support, SD file management, machine settings, launcher options, update tools, and workflow helpers for compatible laser software.
+
+---
+
+## Available Guides
+
+### Setup and Usage Guide
+
+Start here if you are setting up Ray5 Pilot for the first time.
+
+This guide covers:
+
+- Installing requirements
+- Starting Ray5 Pilot
+- First-time Settings configuration
+- Ray5 network setup
+- Camera setup
+- Dashboard overview
+- Manual Controls
+- Imported Jobs
+- SD Card Files
+- Timelapse
+- Camera Overlay
+- Machine Settings
+- Live Console
+- Basic troubleshooting
+
+[Open the Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Setup-and-Usage-Guide)
+
+---
+
+### Launcher Options Guide
+
+Use this guide to understand the different ways to start Ray5 Pilot.
+
+This guide covers:
+
+- Manual `python app.py` launch
+- BAT launcher files
+- Optional `Ray5 Pilot.exe` launcher
+- Desktop shortcut setup
+- What the EXE launcher does and does not do
+- GitHub `.gitignore` notes for tracking the launcher EXE
+- Troubleshooting launcher problems
+
+[Open the Launcher Options Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Launcher-Options-Guide)
+
+---
+
+### Settings Page Guide
+
+Use this guide to understand every card and setting on the Settings / Setup page.
+
+This guide covers:
+
+- Ray5 Network
+- Web UI
+- Camera
+- Camera Processing / Deskew
+- Camera Overlay Alignment
+- Imported Jobs
+- Framing
+- Manual Controls
+- SD Files
+- Timelapse
+- Upload
+- Job Control
+- Status / Live Status
+- Live Console
+- Safety
+- GitHub / Support
+
+[Open the Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
+
+---
+
+### Status Card Guide
+
+Use this guide to understand the Dashboard Status card and System Check section.
+
+This guide covers:
+
+- Ray5 state
+- PAGEID
+- X/Y position
+- WCO
+- Feed and laser values
+- Alarm and job state
+- Connection status
+- Status source and coordinate source
+- Ray5 Pilot version display
+- Startup update status display
+- System Check items
+- Status troubleshooting
+
+[Open the Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
+
+---
+
+### Manual Controls Guide
+
+Use this guide to understand the Dashboard Manual Controls card.
+
+This guide covers:
+
+- Jog step and feedrate
+- X/Y jog movement
+- Diagonal moves
+- Center button
+- Home button
+- Go To Preset
+- Unlock / Clear Alarm
+- Air On / Air Off
+- Pause / Resume / Stop Job
+- Test Fire safety
+- Manual movement troubleshooting
+
+[Open the Manual Controls Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Manual-Controls-Guide)
+
+---
+
+### Imported Jobs and Watched Folder Guide
+
+Use this guide to understand the Imported Jobs workflow and watched-folder auto-import.
+
+This guide covers:
+
+- What Imported Jobs are
+- Manual import workflow
+- Watched folder auto-import workflow
+- Saving directly from laser software to the watched folder
+- Frame, Upload, and Upload + Run
+- Filename length notes for the Ray5 screen
+- Rejected file behavior
+- Best practices for job staging and cleanup
+
+[Open the Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
+
+---
+
+### SD Card Files Guide
+
+Use this guide to manage files stored on the Ray5 SD card from the Dashboard.
+
+This guide covers:
+
+- Refreshing the SD file list
+- Uploading files to SD
+- Starting files from SD
+- Deleting SD files
+- SD Files settings
+- Filename length notes
+- Timelapse behavior with SD Start
+- Troubleshooting SD file list, upload, start, and delete problems
+
+[Open the SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
+
+---
+
+### Upload and Filename Compatibility Guide
+
+Use this guide to understand upload behavior and Ray5 filename compatibility.
+
+This guide covers:
+
+- Imported Jobs upload
+- Upload + Run
+- Direct SD upload
+- Supported file extensions
+- Preserving original file content
+- Sanitizing uploaded filenames
+- Ray5 screen filename length limits
+- Auto-shortening long filenames
+- Optional upload rewrite settings
+- G-code safety scanner behavior
+
+[Open the Upload and Filename Compatibility Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Upload-and-Filename-Compatibility-Guide)
+
+---
+
+### Camera Overlay Configuration and Setup Guide
+
+Use this guide to set up and adjust the Ray5 Pilot camera overlay system.
+
+This guide covers:
+
+- Setting up a camera feed
+- Taking overlay snapshots
+- Understanding raw vs processed overlay images
+- Calibrating the overlay
+- Adjusting X and Y source offsets
+- Using scale to fine-tune the overlay view
+- Testing alignment with a grid
+- Using the processed overlay image as a reference in laser software
+
+[Open the Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+
+---
+
+### Timelapse Card Guide
+
+Use this guide to understand the Dashboard Timelapse card and timelapse capture behavior.
+
+This guide covers:
+
+- Manual timelapse start/stop
+- Job-based timelapse behavior
+- Timelapse file list usage
+- Playing saved timelapses
+- Deleting timelapse files
+- Timelapse output/session folders
+- MP4 creation with ffmpeg
+- Troubleshooting timelapse capture and playback
+
+[Open the Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
+
+---
+
+### Machine Settings Usage Guide
+
+Use this guide before reading, backing up, or changing Ray5/GRBL controller settings.
+
+This guide covers:
+
+- Opening the Machine Settings page
+- Reading settings with `$$`
+- Downloading a backup
+- Understanding the settings table
+- Editing one setting at a time
+- Saving changed settings
+- Restoring a previous value
+- Common GRBL settings
+- Machine Settings safety warnings
+
+[Open the Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+
+---
+
+### Live Console Guide
+
+Use this guide to understand what can and cannot be sent from the Dashboard Live Console.
+
+This guide covers:
+
+- Safe diagnostic commands
+- Motion commands
+- Laser-off commands
+- Alarm and reset commands
+- Laser-on command warnings
+- Commands to avoid
+- Safer UI alternatives
+- Troubleshooting console responses
+- Good console habits
+
+[Open the Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+
+---
+
+### Safety and Test Fire Guide
+
+Use this guide before using Test Fire or changing safety-related settings.
+
+This guide covers:
+
+- General laser safety notes
+- Enable Test Fire
+- Test Fire S-value
+- Test Fire duration
+- What Test Fire sends
+- Stop Job safety
+- Unlock / Clear Alarm safety
+- G-code safety scanner
+- Live Console safety
+- Machine Settings safety
+- Emergency behavior
+
+[Open the Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
+
+---
+
+### Update Guide
+
+Use this guide to update Ray5 Pilot using either the built-in update workflow or manual source ZIP workflow.
+
+This guide covers:
+
+- Check for Updates
+- Download Latest Source
+- Update Ray5 Pilot
+- Built-in updater flow
+- Preserved files and folders
+- Allowlisted update files
+- Update backups and logs
+- Manual update workflow
+- Testing update detection
+- Troubleshooting update failures
+
+[Open the Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
+
+---
+
+### Using Ray5 Pilot With Different Laser Software Workflows
+
+Use this guide to understand how Ray5 Pilot fits with different laser design and G-code workflows.
+
+This guide covers:
+
+- General laser software workflow
+- Exporting compatible G-code
+- Work area and origin considerations
+- Using LightBurn or similar laser software
+- Using LaserGRBL-style workflows
+- SVG/DXF design software plus G-code export
+- Using Ray5 Pilot camera overlay images in other laser software
+- Framing jobs before running
+- Timelapse workflow with laser software jobs
+
+[Open the Laser Software Workflows Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
+
+---
+
+### Troubleshooting Guide
+
+Use this guide when something does not connect, load, move, upload, update, or behave as expected.
+
+This guide covers:
+
+- Ray5 connection issues
+- WebSocket / PAGEID problems
+- SD Card Files problems
+- Imported Jobs problems
+- File rejection
+- Camera feed issues
+- Camera overlay alignment
+- Timelapse troubleshooting
+- Machine Settings troubleshooting
+- Manual Controls troubleshooting
+- Update troubleshooting
+- Config and browser cache problems
+- Safe recovery steps
+
+[Open the Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
+
+---
+
+### FAQ
+
+Use this page for quick answers to common Ray5 Pilot questions.
+
+This page covers:
+
+- General Ray5 Pilot questions
+- Setup questions
+- Dashboard questions
+- Imported Jobs questions
+- SD Card Files questions
+- Upload and filename questions
+- Camera and overlay questions
+- Timelapse questions
+- Manual Controls questions
+- Machine Settings questions
+- Live Console questions
+- Update questions
+- Safety questions
+
+[Open the FAQ](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/FAQ)
+
+---
+
+## Recommended Reading Order
+
+If you are new to Ray5 Pilot, start here:
+
+1. [Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Setup-and-Usage-Guide)
+2. [Launcher Options Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Launcher-Options-Guide)
+3. [Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
+4. [Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
+5. [Manual Controls Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Manual-Controls-Guide)
+6. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
+7. [SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
+8. [Upload and Filename Compatibility Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Upload-and-Filename-Compatibility-Guide)
+9. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+10. [Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
+11. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+12. [Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+13. [Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
+14. [Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
+15. [Using Ray5 Pilot With Different Laser Software Workflows](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
+16. [Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
+17. [FAQ](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/FAQ)
+
+---
+
+## Project Links
+
+- [Ray5 Pilot GitHub Repository](https://github.com/P0k3sm0t/Ray5-Pilot)
+- [Open an Issue](https://github.com/P0k3sm0t/Ray5-Pilot/issues/new)
+- [Download Latest Source](https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip)
 
 ---
 
 ## Safety Notice
 
-Ray5 Pilot controls a laser engraver.
+Ray5 Pilot controls a laser engraver. Always supervise laser operation, use proper eye protection, keep fire safety equipment nearby, and verify all settings and files before running a job.
 
-Before launching and using Ray5 Pilot:
+Changing machine settings can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
 
-- Make sure the laser is supervised.
-- Do not expose Ray5 Pilot to the internet.
-- Confirm the Ray5 is not running unexpectedly.
-- Keep eye protection and fire safety available.
-- Stop any active laser job before updating or changing launch files.
-
----
-
-## Launcher Options Overview
-
-Ray5 Pilot can be started in several ways:
-
-1. Manual Python launch
-2. BAT file launcher
-3. Optional `Ray5 Pilot.exe` launcher
-4. Desktop shortcut to the EXE or BAT file
-
-Each option starts the same Ray5 Pilot app.
-
----
-
-## Option 1: Manual Python Launch
-
-Manual launch is the most direct method.
-
-Open PowerShell or Command Prompt in the Ray5 Pilot folder and run:
-
-```cmd
-python app.py
-```
-
-Then open:
-
-```text
-http://127.0.0.1:5050
-```
-
-### When to Use Manual Launch
-
-Use manual launch when:
-
-- troubleshooting
-- testing code changes
-- reading console output
-- verifying Python/dependency problems
-- running from a fresh clone
-
-### Pros
-
-- Simple
-- Easy to debug
-- Shows console output clearly
-- Does not require extra launcher files
-
-### Cons
-
-- Requires opening a terminal manually
-- Requires typing the command
-- Less convenient for daily use
-
----
-
-## Option 2: BAT File Launcher
-
-A BAT file can start Ray5 Pilot with one double-click.
-
-A simple BAT launcher may look like:
-
-```bat
-@echo off
-cd /d "%~dp0"
-python app.py
-pause
-```
-
-This changes to the folder where the BAT file is located and starts Ray5 Pilot.
-
-### When to Use a BAT File
-
-Use a BAT file when:
-
-- you want a simple one-click launch
-- you want the console to stay visible
-- you want easy editing
-- you do not need a compiled launcher
-
-### Pros
-
-- Easy to create
-- Easy to inspect
-- Easy to edit
-- Good for troubleshooting
-- No build step required
-
-### Cons
-
-- Looks less polished than an EXE
-- May trigger Windows warnings depending on system settings
-- Requires Python to be available on PATH or adjusted in the BAT file
-
----
-
-## Option 3: Ray5 Pilot.exe Launcher
-
-`Ray5 Pilot.exe` is an optional launcher executable.
-
-It is intended as a convenience launcher, not a full installed application.
-
-The EXE launcher starts Ray5 Pilot from the project folder and opens the browser.
-
-Expected file name:
-
-```text
-Ray5 Pilot.exe
-```
-
-Recommended location:
-
-```text
-Ray5-Pilot\Ray5 Pilot.exe
-```
-
-It should be kept in the project root near:
-
-```text
-app.py
-VERSION
-requirements.txt
-```
-
-### What the EXE Launcher Does
-
-The launcher is expected to:
-
-1. Start `app.py` from the Ray5 Pilot folder.
-2. Keep a visible console window open.
-3. Open the browser to:
-
-```text
-http://127.0.0.1:5050
-```
-
-4. Show errors if `app.py` cannot be found or Python cannot start.
-
-### What the EXE Launcher Does Not Do
-
-The launcher does not replace a full installer.
-
-It does not:
-
-- install Python
-- install dependencies by itself
-- create `config.json` by itself
-- bundle all Ray5 Pilot source code by itself
-- replace the project folder
-- replace updates from GitHub
-
-Python and requirements are still needed unless the launcher is later redesigned as a full bundled application.
-
----
-
-## Creating a Desktop Shortcut
-
-To create a desktop shortcut for the EXE:
-
-1. Find `Ray5 Pilot.exe` in the Ray5 Pilot folder.
-2. Right-click it.
-3. Choose **Show more options** if needed.
-4. Choose **Send to → Desktop (create shortcut)**.
-5. Use the desktop shortcut to start Ray5 Pilot.
-
-You can also right-click the shortcut and rename it to:
-
-```text
-Ray5 Pilot
-```
-
----
-
-## Recommended Daily Use
-
-For normal daily use:
-
-```text
-Double-click Ray5 Pilot.exe
-```
-
-or:
-
-```text
-Double-click the desktop shortcut
-```
-
-For troubleshooting:
-
-```text
-python app.py
-```
-
-Manual Python launch is still the best troubleshooting method because it removes the launcher as a possible source of problems.
-
----
-
-## GitHub Notes for the EXE Launcher
-
-If `Ray5 Pilot.exe` is included in the GitHub repository, `.gitignore` must allow that specific file.
-
-Recommended approach:
-
-```gitignore
-*.exe
-!/Ray5 Pilot.exe
-```
-
-This keeps general EXE/build artifacts ignored but allows the official root launcher.
-
-Keep build artifacts ignored:
-
-```gitignore
-build/
-dist/
-*.spec
-```
-
-This means Git can track:
-
-```text
-Ray5 Pilot.exe
-```
-
-but still ignore:
-
-```text
-build/
-dist/
-other random .exe files
-PyInstaller spec files
-```
-
----
-
-## Updating the EXE Launcher
-
-If the launcher code changes, rebuild the EXE and replace the root file:
-
-```text
-Ray5 Pilot.exe
-```
-
-Then commit the updated EXE if you want GitHub users to receive it.
-
-If the app source changes but launcher behavior does not change, the EXE may not need to be rebuilt.
-
----
-
-## Launcher and Self-Update Behavior
-
-The built-in Ray5 Pilot updater updates allowlisted source/UI files.
-
-Depending on the current updater allowlist, it may or may not update:
-
-```text
-Ray5 Pilot.exe
-```
-
-If `Ray5 Pilot.exe` is not in the updater allowlist, users may need to download the updated launcher manually or receive it through GitHub.
-
-This is often safer because the app can update source files without trying to replace a running launcher executable.
-
----
-
-## Troubleshooting
-
-### EXE Does Not Start
-
-Try:
-
-1. Open PowerShell in the Ray5 Pilot folder.
-2. Run:
-
-```cmd
-python app.py
-```
-
-If manual launch fails too, the issue is likely Python/dependencies/config, not the EXE launcher.
-
-### Browser Does Not Open
-
-Open manually:
-
-```text
-http://127.0.0.1:5050
-```
-
-### Console Opens and Closes Immediately
-
-Start from PowerShell to see errors:
-
-```powershell
-cd "C:\Path\To\Ray5-Pilot"
-.\Ray5\ Pilot.exe
-```
-
-Or run manual Python launch:
-
-```cmd
-python app.py
-```
-
-### Python Not Found
-
-Install Python or make sure Python is available on PATH.
-
-Test:
-
-```cmd
-python --version
-```
-
-### Dependencies Missing
-
-Install requirements:
-
-```cmd
-python -m pip install -r requirements.txt
-```
-
-### Wrong Folder
-
-The EXE should be in the Ray5 Pilot root folder near `app.py`.
-
-If moved elsewhere, it may not find the app.
-
----
-
-## Best Practices
-
-- Keep `Ray5 Pilot.exe` in the project root.
-- Keep the console visible for logs.
-- Use manual `python app.py` when debugging.
-- Keep build folders ignored.
-- Only allow the official root EXE in `.gitignore`.
-- Do not commit personal config or runtime files with the launcher.
-- Rebuild the EXE only when launcher behavior changes.
-
----
-
-## Summary
-
-Ray5 Pilot can be launched several ways:
-
-```text
-python app.py
-BAT launcher
-Ray5 Pilot.exe launcher
-Desktop shortcut
-```
-
-The EXE launcher is a convenience launcher, not a full installer. It makes startup easier while still using the Ray5 Pilot project files, Python, and installed requirements.
+Do not expose Ray5 Pilot to the internet. The default local address is intended for local use.
