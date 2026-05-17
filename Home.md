@@ -35,22 +35,75 @@ This guide covers:
 
 ---
 
-### Camera Overlay Configuration and Setup Guide
+### Settings Page Guide
 
-Use this guide to set up and adjust the Ray5 Pilot camera overlay system.
+Use this guide to understand every card and setting on the Settings / Setup page.
 
 This guide covers:
 
-- Setting up a camera feed
-- Taking overlay snapshots
-- Understanding raw vs processed overlay images
-- Calibrating the overlay
-- Adjusting X and Y source offsets
-- Using scale to fine-tune the overlay view
-- Testing alignment with a grid
-- Using the processed overlay image as a reference in laser software
+- Ray5 Network
+- Web UI
+- Camera
+- Camera Processing / Deskew
+- Camera Overlay Alignment
+- Imported Jobs
+- Framing
+- Manual Controls
+- SD Files
+- Timelapse
+- Upload
+- Job Control
+- Status / Live Status
+- Live Console
+- Safety
+- GitHub / Support
 
-[Open the Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+[Open the Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
+
+---
+
+### Status Card Guide
+
+Use this guide to understand the Dashboard Status card and System Check section.
+
+This guide covers:
+
+- Ray5 state
+- PAGEID
+- X/Y position
+- WCO
+- Feed and laser values
+- Alarm and job state
+- Connection status
+- Status source and coordinate source
+- Ray5 Pilot version display
+- Startup update status display
+- System Check items
+- Status troubleshooting
+
+[Open the Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
+
+---
+
+### Manual Controls Guide
+
+Use this guide to understand the Dashboard Manual Controls card.
+
+This guide covers:
+
+- Jog step and feedrate
+- X/Y jog movement
+- Diagonal moves
+- Center button
+- Home button
+- Go To Preset
+- Unlock / Clear Alarm
+- Air On / Air Off
+- Pause / Resume / Stop Job
+- Test Fire safety
+- Manual movement troubleshooting
+
+[Open the Manual Controls Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Manual-Controls-Guide)
 
 ---
 
@@ -92,6 +145,46 @@ This guide covers:
 
 ---
 
+### Upload and Filename Compatibility Guide
+
+Use this guide to understand upload behavior and Ray5 filename compatibility.
+
+This guide covers:
+
+- Imported Jobs upload
+- Upload + Run
+- Direct SD upload
+- Supported file extensions
+- Preserving original file content
+- Sanitizing uploaded filenames
+- Ray5 screen filename length limits
+- Auto-shortening long filenames
+- Optional upload rewrite settings
+- G-code safety scanner behavior
+
+[Open the Upload and Filename Compatibility Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Upload-and-Filename-Compatibility-Guide)
+
+---
+
+### Camera Overlay Configuration and Setup Guide
+
+Use this guide to set up and adjust the Ray5 Pilot camera overlay system.
+
+This guide covers:
+
+- Setting up a camera feed
+- Taking overlay snapshots
+- Understanding raw vs processed overlay images
+- Calibrating the overlay
+- Adjusting X and Y source offsets
+- Using scale to fine-tune the overlay view
+- Testing alignment with a grid
+- Using the processed overlay image as a reference in laser software
+
+[Open the Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+
+---
+
 ### Timelapse Card Guide
 
 Use this guide to understand the Dashboard Timelapse card and timelapse capture behavior.
@@ -108,56 +201,6 @@ This guide covers:
 - Troubleshooting timelapse capture and playback
 
 [Open the Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
-
----
-
-### Status Card Guide
-
-Use this guide to understand the Dashboard Status card and System Check section.
-
-This guide covers:
-
-- Ray5 state
-- PAGEID
-- X/Y position
-- WCO
-- Feed and laser values
-- Alarm and job state
-- Connection status
-- Status source and coordinate source
-- Ray5 Pilot version display
-- Startup update status display
-- System Check items
-- Status troubleshooting
-
-[Open the Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
-
----
-
-### Settings Page Guide
-
-Use this guide to understand every card and setting on the Settings / Setup page.
-
-This guide covers:
-
-- Ray5 Network
-- Web UI
-- Camera
-- Camera Processing / Deskew
-- Camera Overlay Alignment
-- Imported Jobs
-- Framing
-- Manual Controls
-- SD Files
-- Timelapse
-- Upload
-- Job Control
-- Status / Live Status
-- Live Console
-- Safety
-- GitHub / Support
-
-[Open the Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
 
 ---
 
@@ -198,6 +241,28 @@ This guide covers:
 - Good console habits
 
 [Open the Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+
+---
+
+### Safety and Test Fire Guide
+
+Use this guide before using Test Fire or changing safety-related settings.
+
+This guide covers:
+
+- General laser safety notes
+- Enable Test Fire
+- Test Fire S-value
+- Test Fire duration
+- What Test Fire sends
+- Stop Job safety
+- Unlock / Clear Alarm safety
+- G-code safety scanner
+- Live Console safety
+- Machine Settings safety
+- Emergency behavior
+
+[Open the Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
 
 ---
 
@@ -266,6 +331,30 @@ This guide covers:
 
 ---
 
+### FAQ
+
+Use this page for quick answers to common Ray5 Pilot questions.
+
+This page covers:
+
+- General Ray5 Pilot questions
+- Setup questions
+- Dashboard questions
+- Imported Jobs questions
+- SD Card Files questions
+- Upload and filename questions
+- Camera and overlay questions
+- Timelapse questions
+- Manual Controls questions
+- Machine Settings questions
+- Live Console questions
+- Update questions
+- Safety questions
+
+[Open the FAQ](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/FAQ)
+
+---
+
 ## Recommended Reading Order
 
 If you are new to Ray5 Pilot, start here:
@@ -273,15 +362,19 @@ If you are new to Ray5 Pilot, start here:
 1. [Setup and Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Setup-and-Usage-Guide)
 2. [Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
 3. [Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
-4. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
-5. [SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
-6. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
-7. [Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
-8. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
-9. [Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
-10. [Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
-11. [Using Ray5 Pilot With Different Laser Software Workflows](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
-12. [Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
+4. [Manual Controls Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Manual-Controls-Guide)
+5. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
+6. [SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
+7. [Upload and Filename Compatibility Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Upload-and-Filename-Compatibility-Guide)
+8. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
+9. [Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
+10. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+11. [Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
+12. [Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
+13. [Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
+14. [Using Ray5 Pilot With Different Laser Software Workflows](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
+15. [Troubleshooting Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Troubleshoot)
+16. [FAQ](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/FAQ)
 
 ---
 
