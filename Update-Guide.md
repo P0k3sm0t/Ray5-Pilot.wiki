@@ -32,7 +32,7 @@ The update system is designed to preserve configuration and runtime folders, but
 
 ## What the Built-In Updater Does
 
-The Ray5 Pilot Settings page includes a **GitHub / Support** card.
+The Ray5 Pilot Settings page includes a **Support** card.
 
 It may contain:
 
@@ -151,7 +151,7 @@ http://127.0.0.1:5050
 Then go to:
 
 ```text
-Settings → GitHub / Support
+Settings → Support
 ```
 
 ## Step 2: Check for Updates
@@ -520,7 +520,7 @@ Get-Content .\VERSION
 Then open Ray5 Pilot and use:
 
 ```text
-Settings → GitHub / Support → Check for Updates
+Settings → Support → Check for Updates
 ```
 
 It should report that Ray5 Pilot source is up to date if your local version matches GitHub main.
