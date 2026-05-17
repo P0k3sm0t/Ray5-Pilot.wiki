@@ -38,6 +38,7 @@ Manual Controls
 
 The Status card is intended to give a fast overview of:
 
+- Communication-loss safety warning and Clear Safety Lockout action when Ray5 communication is lost during a possible active job
 - Ray5 machine state
 - Current position
 - Feed and laser output values
