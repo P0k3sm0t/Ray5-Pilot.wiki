@@ -50,6 +50,29 @@ The Status card is intended to give a fast overview of:
 
 ---
 
+## Communication-Loss Safety Warning
+
+Ray5 Pilot includes a communication-loss safety lockout for situations where communication with the Ray5 is lost while a job may still be active.
+
+This warning can appear in the Status card if Ray5 Pilot detects that:
+
+- a job was recently started from Imported Jobs
+- a job was recently started from SD Card Files
+- the last known machine state was `Run`
+- the last known machine state was `Hold`
+- the last known machine state was `Jog`
+- the Ray5 becomes unreachable while the machine may still be active
+- the WebSocket/live status becomes stale during a possible active job
+
+The warning is intentionally conservative. It is designed to stop Ray5 Pilot from resuming normal automatic behavior after reconnecting until the user verifies the real machine state.
+
+### What the Warning Means
+
+If this warning appears, Ray5 Pilot is saying:
+
+```text
+Communication was lost while a job may have been active. Verify the Ray5 screen and machine state before continuing.
+
 ## Main Status Fields
 
 The upper part of the Status card shows live machine information when available.
