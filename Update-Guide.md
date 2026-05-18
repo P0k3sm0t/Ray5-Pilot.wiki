@@ -13,6 +13,17 @@ The built-in updater is intended to make normal source/UI updates easier while p
 
 ## Safety Notice
 
+## v1.1.2 Update Notes
+
+Ray5 Pilot v1.1.2 includes safety and reliability changes around communication loss, SD auto-refresh, camera stream lifecycle, timelapse background processing, final timelapse frames, and Pause/Resume command handling.
+
+After updating, review:
+
+- Status Card Guide for communication-loss safety lockout
+- SD Card Files Guide for auto-refresh pause behavior
+- Timelapse Card Guide for final frame delay and background stop/build behavior
+- Manual Controls Guide for Pause/Resume real-time command behavior
+
 Ray5 Pilot controls a laser engraver.
 
 Do not update while a laser job is running, paused, or actively connected in a way that could affect machine control.
@@ -235,7 +246,7 @@ If it does not reconnect automatically, refresh the page manually after Ray5 Pil
 
 ## Step 6: Confirm Update Result
 
-After restart, the GitHub / Support card should show the last update result.
+After restart, the Support card should show the last update result.
 
 Success example:
 

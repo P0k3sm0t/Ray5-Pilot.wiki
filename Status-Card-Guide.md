@@ -8,6 +8,20 @@ The Status card is the main place to quickly confirm whether Ray5 Pilot can comm
 
 ## Safety Notice
 
+## v1.1.2 Status Behavior Notes
+
+The Status card now helps surface safety and update state more clearly.
+
+Important v1.1.2 behavior:
+
+- shows communication-loss safety lockout when Ray5 Pilot loses communication during a possible active job
+- provides **Clear Safety Lockout** only as a user acknowledgement after checking the machine
+- reports Ray5 Pilot version/update state separately from machine communication state
+- continues status/WebSocket reconnect attempts during lockout
+- keeps `/api/status` responsive while timelapse stop/save/build work runs in the background
+
+The **Update** field refers to Ray5 Pilot software update status. The communication-loss warning refers to Ray5/machine communication safety and active-job uncertainty.
+
 Ray5 Pilot controls a laser engraver.
 
 The Status card is informational only, but the information shown there can affect how you decide to use machine controls.
@@ -872,7 +886,7 @@ Camera URL configured: Yes
 Camera test passed: Yes
 ```
 
-Before changing machine settings, check:
+Before changing firmware settings, check:
 
 ```text
 Connection: Online

@@ -150,6 +150,23 @@ Ray5 Pilot may also refresh automatically depending on your Settings.
 
 ## Auto Refresh
 
+## v1.1.2 SD Refresh Behavior
+
+Starting in v1.1.2, SD Card Files auto-refresh is intentionally more cautious.
+
+Auto-refresh is paused when Ray5 Pilot sees or suspects a busy/active state:
+
+- `Run`
+- `Hold`
+- `Jog`
+- `Door`
+- communication-loss safety lockout
+- offline/unknown state after a recent job start until safety state is resolved
+
+Manual Refresh remains available, but if the controller is busy or communication-loss lockout is active, verify the Ray5 screen before forcing a refresh.
+
+When the machine returns to a safe non-busy state, Ray5 Pilot waits briefly before resuming auto-refresh so the controller is not hammered immediately after a job finishes or reconnects.
+
 The SD Files setting:
 
 ```text

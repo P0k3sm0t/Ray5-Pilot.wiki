@@ -8,6 +8,14 @@ The Live Console is intended for troubleshooting and advanced control. It can se
 
 ## Safety Warning
 
+## v1.1.2 Safety Notes
+
+During communication-loss safety lockout, do not use the Live Console to guess at the machine state. First verify the Ray5 screen and the physical machine.
+
+Ray5 Pilot does not automatically send laser-on, resume, test-fire, or job-start commands after reconnecting. The Live Console remains powerful, so use it carefully during recovery.
+
+Pause/Resume from the UI uses GRBL real-time commands `!` and `~`. Those commands may not return normal `ok` text even when the machine responds correctly.
+
 Ray5 Pilot controls a laser engraver.
 
 The Live Console can send commands that may:
@@ -317,7 +325,7 @@ $RST=*
 
 These can reset controller settings, coordinate systems, or stored values depending on firmware.
 
-Use Machine Settings backup tools before changing controller settings.
+Use Firmware Settings backup tools before changing controller settings.
 
 ### Do not send random `$` commands
 
@@ -331,7 +339,7 @@ $130=395
 
 This changes the X max travel value.
 
-Use the Machine Settings page for settings changes because it shows the current value, lets you download a backup, validates input, and saves only changed rows.
+Use the Firmware Settings page for settings changes because it shows the current value, lets you download a backup, validates input, and saves only changed rows.
 
 ### Do not send 3D-printer commands
 
@@ -399,7 +407,7 @@ Use Ray5 Pilot UI buttons whenever possible.
 | Test laser output | Test Fire |
 | Upload a file | Imported Jobs or SD Card Files |
 | Start a file | Upload + Run or SD Card Files Start |
-| Change controller settings | Machine Settings page |
+| Change controller settings | Firmware Settings page |
 | Check/update config | Settings page |
 
 ---
@@ -588,7 +596,7 @@ Avoid it for:
 - Large file execution
 - Random firmware changes
 - Laser firing tests that should use Test Fire
-- Machine setting edits that should use Machine Settings
+- Firmware setting edits that should use Firmware Settings
 
 ---
 
@@ -600,7 +608,7 @@ Best practice:
 
 ```text
 Use Dashboard controls for normal work.
-Use Machine Settings for controller settings.
+Use Firmware Settings for controller settings.
 Use Imported Jobs / SD Files for running jobs.
 Use Live Console for diagnostics and careful one-command tests.
 ```

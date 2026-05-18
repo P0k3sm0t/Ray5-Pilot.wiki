@@ -24,6 +24,12 @@ Ray5 Pilot includes a safety scanner, but you are still responsible for verifyin
 
 ## Upload Paths in Ray5 Pilot
 
+## v1.1.2 Upload + Run Safety Note
+
+When a file is started through Uploaded/Imported job workflows, Ray5 Pilot records recent job activity. If communication is lost before the machine is confirmed idle, Ray5 Pilot can enter communication-loss safety lockout.
+
+This is intentional and helps prevent normal automatic behavior from resuming after reconnect until the user verifies the Ray5 screen and machine state.
+
 Ray5 Pilot supports multiple upload workflows.
 
 ### Imported Jobs → Upload

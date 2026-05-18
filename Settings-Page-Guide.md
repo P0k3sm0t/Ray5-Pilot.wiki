@@ -8,6 +8,21 @@ The Settings page writes to the local `config.json` file. That file is private/l
 
 ## Settings Page Overview
 
+## Firmware Settings Naming Note
+
+The Firmware Settings page is linked from the top navigation. It was previously labeled Machine Settings.
+
+Firmware Settings reads, backs up, and edits Ray5/GRBL controller firmware `$` settings. Internal routes/files may still use `machine_settings` for compatibility.
+
+## v1.1.2 Settings Notes
+
+New/important v1.1.2 settings behavior:
+
+- Timelapse includes **Final frame delay after job ends (seconds)**.
+- SD auto-refresh seconds still controls the interval, but auto-refresh pauses during active/busy states and communication-loss safety lockout.
+- Video enable/disable no longer reloads all runtime services.
+- Settings validation includes machine min/max checks and safe debug-mode behavior on non-local host bindings.
+
 The Settings page is organized into cards. Each card controls one area of Ray5 Pilot.
 
 Current Settings page cards:
@@ -27,7 +42,7 @@ Current Settings page cards:
 13. Status / Live Status
 14. Live Console
 15. Safety
-16. GitHub / Support
+16. Support
 
 <a href="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c">
   <img src="https://github.com/user-attachments/assets/7b418efe-f541-45b5-8919-627c6f849c7c" width="420" alt="Ray5 Pilot settings screenshot">
@@ -53,7 +68,7 @@ Always verify settings before running a job.
 
 Do not expose Ray5 Pilot to the internet. The default local host setting `127.0.0.1` is intended for local-only use.
 
-Changing machine settings or machine limits can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
+Changing firmware settings or machine limits can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
 
 ---
 
@@ -909,6 +924,31 @@ Example:
 takes a frame every 20 seconds.
 
 ### Playback FPS
+### Final frame delay after job ends
+
+Location:
+
+```text
+Settings → Timelapse
+```
+
+This setting controls how long Ray5 Pilot waits after a normal job completion before capturing one final timelapse frame.
+
+Default:
+
+```text
+3 seconds
+```
+
+Valid range:
+
+```text
+0 to 30 seconds
+```
+
+Use this if your G-code parks the laser head away from the material at the end of the job. Set it to `0` to keep immediate timelapse stop/build behavior.
+
+This delayed final frame is skipped during unsafe or uncertain stop states such as communication-loss lockout, offline, alarm, door, sleep, or not configured.
 
 Controls how fast the final timelapse video plays.
 
@@ -1278,14 +1318,14 @@ Use eye protection and fire safety.
 
 ---
 
-# GitHub / Support
+# Support
 
 ## Location
 
 Settings page card:
 
 ```text
-GitHub / Support
+Support
 ```
 
 This card is beside the Safety card on wide screens.

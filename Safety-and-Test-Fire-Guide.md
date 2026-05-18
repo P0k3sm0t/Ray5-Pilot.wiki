@@ -8,6 +8,12 @@ Ray5 Pilot controls a laser engraver. A laser engraver can cause eye injury, bur
 
 ## General Safety Warning
 
+## Firmware Settings Safety Note
+
+Changing Firmware Settings can affect motion limits, homing, acceleration, travel, and laser behavior.
+
+Back up your firmware settings first and change only values you understand.
+
 Always supervise laser operation.
 
 Before running jobs or using Test Fire:
@@ -53,7 +59,7 @@ Important safety controls include:
 - Dangerous raw command confirmation
 - Manual Controls Stop Job
 - Status card alarm/laser state
-- Machine Settings warnings
+- Firmware Settings warnings
 - If communication is lost during a possible active job, verify the Ray5 screen and machine state before clearing the safety lockout.
 - Ray5 Pilot does not automatically send laser-on, resume, or test-fire commands after reconnecting.
 - Communication-loss lockout pauses automatic SD refresh and system-check SD probing until the user verifies the machine state.
@@ -77,6 +83,7 @@ The Safety card also includes reminders that Test Fire emits laser light and req
 ---
 
 ## Communication-Loss Safety Lockout
+Ray5 Pilot does not automatically send `M3`, `M4`, Resume, Test Fire, or other laser-on commands after reconnecting. It also does not auto-send `M5`; the user must verify the machine state and use the proper safety control if needed.
 
 Ray5 Pilot includes a communication-loss safety lockout for situations where the app loses communication with the Ray5 while a job may still be active.
 
@@ -435,15 +442,15 @@ Recommended:
 
 ```text
 Use Test Fire instead of raw M3/M4 laser-on commands.
-Use Machine Settings page instead of random $ commands.
+Use Firmware Settings page instead of random $ commands.
 Use Manual Controls instead of hand-typed jog commands.
 ```
 
 ---
 
-## Machine Settings Safety
+## Firmware Settings Safety
 
-Machine Settings can affect:
+Firmware Settings can affect:
 
 - steps/mm
 - max travel
@@ -465,7 +472,7 @@ Refresh again
 Test carefully
 ```
 
-Do not change machine settings randomly.
+Do not change firmware settings randomly.
 
 ---
 
@@ -604,7 +611,7 @@ Job Control for Stop behavior
 Upload scanner for blocking printer G-code
 Status card for machine state
 Manual Controls carefully
-Machine Settings cautiously
+Firmware Settings cautiously
 Live Console only when needed
 ```
 

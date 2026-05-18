@@ -25,6 +25,18 @@ Ray5 Pilot includes a 3D-printer G-code safety scanner, but it does not replace 
 
 ## Basic Workflow
 
+## v1.1.2 Workflow Notes
+
+For jobs that include an end-of-job park move, set:
+
+```text
+Settings → Timelapse → Final frame delay after job ends (seconds)
+```
+
+This lets Ray5 Pilot capture one final timelapse frame after the head has had time to park.
+
+Ray5 Pilot also records recent job starts for communication-loss safety lockout. If communication drops during a job, verify the Ray5 screen and machine state before clearing the warning.
+
 Most laser software workflows follow the same general pattern:
 
 1. Design or prepare the job in your laser software.
@@ -412,7 +424,7 @@ Keep filenames:
 - Frame every new workflow before running.
 - Start with low power and safe material.
 - Keep filenames short if using the Ray5 touchscreen.
-- Back up machine settings before changing controller values.
+- Back up firmware settings before changing controller values.
 - Do not assume all G-code generators use the same origin or coordinate behavior.
 - Always supervise the laser.
 
@@ -456,4 +468,4 @@ Upload or Upload + Run
 Monitor the job
 ```
 
-Use Ray5 Pilot for local control, camera overlay, SD file management, status monitoring, timelapse, and machine settings while continuing to use your preferred laser software for design and toolpath generation.
+Use Ray5 Pilot for local control, camera overlay, SD file management, status monitoring, timelapse, and firmware settings while continuing to use your preferred laser software for design and toolpath generation.

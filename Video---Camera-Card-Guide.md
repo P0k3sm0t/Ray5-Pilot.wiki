@@ -59,6 +59,20 @@ The Video / Camera card is used for:
 
 ---
 
+## v1.1.2 Stream Lifecycle Notes
+
+Ray5 Pilot now centralizes Dashboard live-video start/stop behavior to reduce duplicate or stale `/camera/stream` requests.
+
+Important behavior:
+
+- Dashboard live video is stopped while live video is popped out.
+- Dashboard live video is stopped when timelapse playback controls the Video / Camera card.
+- Enable/Disable Video no longer restarts runtime services such as the watched-folder watcher or Ray5 WebSocket/status monitor.
+- Camera stream clients are logged with active client counts to help diagnose stale streams.
+- Deleted timelapse playback is cleared if the loaded timelapse file is removed.
+
+If camera capture or timelapse frames fail during unstable Wi-Fi or heavy camera use, try disabling Dashboard live video during the job so timelapse capture has less camera-stream contention.
+
 ## Live Video Feed
 
 When live video is enabled and configured correctly, the Video / Camera card shows the Ray5 Pilot camera stream.

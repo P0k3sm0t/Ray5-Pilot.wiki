@@ -8,6 +8,12 @@ Ray5 Pilot’s overlay workflow is meant to help with material alignment and job
 
 ## What the overlay does
 
+## v1.1.2 Camera / Timelapse Note
+
+Ray5 Pilot's timelapse final frame delay can use the same processed/overlay-style camera pipeline as normal timelapse capture when configured that way.
+
+If camera captures time out during unstable Wi-Fi or heavy camera use, try disabling Dashboard live video while running a timelapse job so the camera source is not being used by multiple consumers.
+
 Ray5 Pilot can take a camera image of the laser bed and turn it into a corrected overlay image. The overlay can be used for:
 
 - Viewing the bed/material area from the dashboard.

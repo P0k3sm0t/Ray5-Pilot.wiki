@@ -2,9 +2,27 @@
 
 This guide explains how to install, configure, start, and use Ray5 Pilot.
 
-Ray5 Pilot is a local web controller for Longer Ray5 laser engravers using the ESP3D-style HTTP/WebSocket interface. It provides dashboard controls, SD file management, camera overlay tools, timelapse support, machine settings, and workflow helpers for compatible laser software.
+Ray5 Pilot is a local web controller for Longer Ray5 laser engravers using the ESP3D-style HTTP/WebSocket interface. It provides dashboard controls, SD file management, camera overlay tools, timelapse support, firmware settings, and workflow helpers for compatible laser software.
 
 ## Important Safety Notice
+
+## Firmware Settings Note
+
+Use Firmware Settings to read, back up, and edit Ray5/GRBL controller firmware `$` settings.
+
+Firmware Settings was previously labeled Machine Settings. The user-facing name was changed to avoid confusion with Ray5 Pilot's normal Settings page.
+
+## v1.1.2 First-Run Notes
+
+After setup, review these safety/reliability features:
+
+- communication-loss safety lockout in the Status card
+- SD Card Files auto-refresh pause during active/busy states
+- Timelapse final frame delay in Settings → Timelapse
+- Pause/Resume real-time command behavior in Manual Controls
+- Video / Camera pop-out and stream lifecycle behavior
+
+Before running a real job, test with a small safe file and verify Stop Job, Pause/Resume, camera capture, and timelapse behavior on your hardware.
 
 Ray5 Pilot controls a laser engraver. Always supervise laser operation.
 
@@ -18,7 +36,7 @@ Before running a job:
 - Test machine-control features carefully on your own hardware.
 - Do not expose Ray5 Pilot to the internet.
 
-Changing machine settings can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
+Changing firmware settings can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
 
 ---
 
@@ -413,9 +431,9 @@ Use the Camera Overlay guide for detailed calibration and adjustment steps:
 
 ---
 
-## Machine Settings
+## Firmware Settings
 
-The Machine Settings page lets you read and edit Ray5/GRBL controller settings.
+The Firmware Settings page lets you read and edit Ray5/GRBL controller settings.
 
 It can:
 
@@ -428,7 +446,7 @@ It can:
 
 Always click **Download Backup** before making changes.
 
-Do not change machine settings unless you understand what they do.
+Do not change firmware settings unless you understand what they do.
 
 Examples:
 
@@ -517,11 +535,11 @@ Check:
 - Scale is tuned carefully
 - You are using `latest.jpg`, not `latest_raw.jpg`, for processed overlay reference
 
-### Machine Settings do not load
+### Firmware Settings do not load
 
 Some Ray5/ESP3D responses may arrive asynchronously. Wait a few seconds after clicking Refresh.
 
-If settings still do not load, check the raw `$$` output block on the Machine Settings page.
+If settings still do not load, check the raw `$$` output block on the Firmware Settings page.
 
 ---
 

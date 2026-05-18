@@ -1,12 +1,85 @@
 # Ray5 Pilot Troubleshooting Guide
 
-This guide helps diagnose common Ray5 Pilot issues with Ray5 connectivity, SD card files, camera feeds, overlays, timelapse, machine settings, uploads, and dashboard behavior.
+This guide helps diagnose common Ray5 Pilot issues with Ray5 connectivity, SD card files, camera feeds, overlays, timelapse, firmware settings, uploads, and dashboard behavior.
 
 Ray5 Pilot controls a laser engraver. Always keep the machine supervised, use proper eye protection and fire safety, and test changes carefully.
 
 ---
 
 ## Quick First Checks
+
+## v1.1.2 Troubleshooting Notes
+
+### Start Timelapse Does Nothing
+
+Manual Start Timelapse only works while the Ray5 is confirmed in `Run` state.
+
+It will not start from:
+
+- Idle
+- Hold
+- Door
+- Alarm
+- Sleep
+- Offline
+- Unknown
+- communication-loss safety lockout
+
+If you want automatic timelapse, start the job through Imported Upload + Run or SD Start with timelapse enabled.
+
+### Timelapse Is Already Active
+
+Ray5 Pilot prevents duplicate timelapse sessions.
+
+If a timelapse is already armed, running, paused, stopping, or building, Manual Start Timelapse is blocked with:
+
+```text
+Timelapse is already active.
+```
+
+Stop the current timelapse or wait for stop/build to finish before starting another one.
+
+### Communication-Loss Safety Lockout Appeared
+
+This warning means Ray5 Pilot lost communication while a job may have been active or recently started.
+
+Do not clear the warning immediately. First:
+
+1. Check the Ray5 screen.
+2. Confirm whether the laser is firing.
+3. Confirm whether the machine is running, paused, idle, alarmed, or disconnected.
+4. Use Stop Job, Laser Off, or the Ray5 screen controls if needed.
+5. Clear the safety lockout only after verifying the machine is safe.
+
+### SD Card Files Is Not Auto-Refreshing
+
+SD auto-refresh pauses during `Run`, `Hold`, `Jog`, `Door`, and communication-loss safety lockout.
+
+This is expected. Manual Refresh remains available, but the Ray5 may not respond while the controller is busy.
+
+### Timelapse Final Frame Did Not Capture
+
+The final frame can fail if the camera/RTSP stream times out.
+
+Try:
+
+- disabling Dashboard live video during the job
+- checking Wi-Fi/camera stability
+- increasing final frame delay slightly
+- confirming the camera works before the job
+- checking the console for final-frame retry logs
+
+Ray5 Pilot retries the final frame and continues stop/build even if the final frame cannot be captured.
+
+### Pause / Resume Shows Unexpected Response
+
+Pause uses `!` and Resume uses `~`. These are GRBL real-time commands and may not return normal `ok` text.
+
+Ray5 Pilot treats them as success when they are successfully sent, while real network failures still show errors.
+
+### Loaded Timelapse Disappeared After Delete
+
+This is expected if the currently loaded timelapse was deleted. Ray5 Pilot clears stale playback so the browser cannot replay a deleted cached file.
 
 Start here before changing settings.
 
@@ -592,11 +665,11 @@ Timelapse frames should be written directly to the active timelapse session fold
 
 ---
 
-## Machine Settings Do Not Load
+## Firmware Settings Do Not Load
 
 ### Symptoms
 
-- Machine Settings page shows zero settings.
+- Firmware Settings page shows zero settings.
 - Raw output shows only `ok`.
 - Table does not populate.
 
@@ -624,7 +697,7 @@ $130=400.000
 
 ---
 
-## Machine Settings Save Does Not Work
+## Firmware Settings Save Does Not Work
 
 ### Checks
 
@@ -635,7 +708,7 @@ $130=400.000
 
 ### Safety
 
-Always click **Download Backup** before changing machine settings.
+Always click **Download Backup** before changing firmware settings.
 
 Do not change settings unless you understand what they do.
 

@@ -67,6 +67,7 @@ Common values may include:
 5 mm
 10 mm
 25 mm
+100 mm
 ```
 
 Use small values when testing or working near edges.
@@ -295,6 +296,28 @@ Before resuming:
 
 ---
 
+## Pause / Resume Real-Time Command Behavior
+
+Pause and Resume use GRBL real-time commands:
+
+```text
+Pause  = !  feed hold
+Resume = ~  cycle start
+```
+
+Some Ray5/ESP3D responses to these real-time commands may be empty or may not return a normal `ok` payload even when the machine responds correctly.
+
+Ray5 Pilot treats Pause/Resume as successful when the command is successfully sent at the HTTP/transport level. Real connection failures, timeouts, or unreachable Ray5 errors still report as failures.
+
+This prevents misleading messages such as:
+
+```text
+Error: Resume sent.
+Error: Error
+```
+
+Stop Job remains the main safety stop/abort control.
+
 ## Stop Job
 
 The **Stop Job** button is used to stop/abort the current job.
@@ -395,6 +418,10 @@ Keep Test Fire disabled unless needed.
 Do not start with large moves.
 
 ---
+
+## Firmware Settings Link
+
+For controller-level `$` values, use the Firmware Settings page. It was previously labeled Machine Settings.
 
 ## Troubleshooting
 

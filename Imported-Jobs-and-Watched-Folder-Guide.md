@@ -47,6 +47,14 @@ SD Card Files = files stored on the Ray5 SD card
 
 ## Basic Imported Jobs Workflow
 
+## v1.1.2 Job Start Safety Tracking
+
+When a job is started from Imported Jobs, Ray5 Pilot records recent job activity.
+
+This helps communication-loss safety lockout decide whether the machine may still be active if Wi-Fi, WebSocket, or HTTP communication drops before Ray5 Pilot confirms the machine returned to `Idle`.
+
+This tracking does not change normal Imported Jobs workflow. It only improves safety behavior during uncertain reconnect situations.
+
 The normal workflow is:
 
 ```text

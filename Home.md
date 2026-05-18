@@ -4,9 +4,23 @@ Welcome to the Ray5 Pilot Wiki.
 
 This wiki contains setup guides, feature notes, troubleshooting help, and workflow instructions for using Ray5 Pilot with a Longer Ray5 laser engraver.
 
-Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style HTTP/WebSocket interface. It includes dashboard controls, camera overlay tools, live video pop-out support, timelapse support, SD file management, machine settings, launcher options, update tools, and workflow helpers for compatible laser software.
+Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style HTTP/WebSocket interface. It includes dashboard controls, camera overlay tools, live video pop-out support, timelapse support, SD file management, firmware settings, launcher options, update tools, and workflow helpers for compatible laser software.
 
 ---
+
+## Current v1.1.2 Highlights
+
+Ray5 Pilot v1.1.2 adds several safety and reliability improvements that are documented throughout this wiki:
+
+- communication-loss safety lockout for active or recently started jobs
+- SD Card Files auto-refresh pause during active/busy machine states and communication-loss lockout
+- non-blocking job-mode timelapse stop/save/build handling
+- configurable Timelapse final frame delay after normal job completion
+- improved live camera stream lifecycle handling
+- corrected Pause/Resume handling for GRBL real-time commands
+- stale/deleted timelapse playback cleanup
+
+Start with the Status, Safety, SD Card Files, Timelapse, Manual Controls, and Troubleshooting guides for the most important v1.1.2 behavior changes.
 
 ## Available Guides
 
@@ -27,7 +41,7 @@ This guide covers:
 - SD Card Files
 - Timelapse
 - Camera Overlay
-- Machine Settings
+- Firmware Settings
 - Live Console
 - Basic troubleshooting
 
@@ -120,7 +134,7 @@ This guide covers:
 - Snapshot and overlay relationship
 - Camera/video troubleshooting
 
-[Open the Video / Camera Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Video-Camera-Card-Guide)
+[Open the Video / Camera Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Video---Camera-Card-Guide)
 
 ---
 
@@ -243,13 +257,13 @@ This guide covers:
 
 ---
 
-### Machine Settings Usage Guide
+### Firmware Settings Usage Guide
 
-Use this guide before reading, backing up, or changing Ray5/GRBL controller settings.
+Use this guide before reading, backing up, or changing Ray5/GRBL controller firmware settings.
 
 This guide covers:
 
-- Opening the Machine Settings page
+- Opening the Firmware Settings page
 - Reading settings with `$$`
 - Downloading a backup
 - Understanding the settings table
@@ -257,9 +271,9 @@ This guide covers:
 - Saving changed settings
 - Restoring a previous value
 - Common GRBL settings
-- Machine Settings safety warnings
+- Firmware Settings safety warnings
 
-[Open the Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+[Open the Firmware Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
 
 ---
 
@@ -298,7 +312,7 @@ This guide covers:
 - Unlock / Clear Alarm safety
 - G-code safety scanner
 - Live Console safety
-- Machine Settings safety
+- Firmware Settings safety
 - Emergency behavior
 
 [Open the Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
@@ -360,7 +374,7 @@ This guide covers:
 - Camera feed issues
 - Camera overlay alignment
 - Timelapse troubleshooting
-- Machine Settings troubleshooting
+- Firmware Settings troubleshooting
 - Manual Controls troubleshooting
 - Update troubleshooting
 - Config and browser cache problems
@@ -385,7 +399,7 @@ This page covers:
 - Camera and overlay questions
 - Timelapse questions
 - Manual Controls questions
-- Machine Settings questions
+- Firmware Settings questions
 - Live Console questions
 - Update questions
 - Safety questions
@@ -402,14 +416,14 @@ If you are new to Ray5 Pilot, start here:
 2. [Launcher Options Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Launcher-Options-Guide)
 3. [Settings Page Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Settings-Page-Guide)
 4. [Status Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Status-Card-Guide)
-5. [Video / Camera Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Video-Camera-Card-Guide)
+5. [Video / Camera Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Video---Camera-Card-Guide)
 6. [Manual Controls Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Manual-Controls-Guide)
 7. [Imported Jobs and Watched Folder Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Imported-Jobs-and-Watched-Folder-Guide)
 8. [SD Card Files Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/SD-Card-Files-Guide)
 9. [Upload and Filename Compatibility Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Upload-and-Filename-Compatibility-Guide)
 10. [Camera Overlay Configuration and Setup Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Camera-overlay-configuration-and-setup-guide)
 11. [Timelapse Card Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Timelapse-Card-Guide)
-12. [Machine Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
+12. [Firmware Settings Usage Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Machine-Settings-Usage-Guide)
 13. [Live Console Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Live-Console-Guide)
 14. [Safety and Test Fire Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Safety-and-Test-Fire-Guide)
 15. [Update Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Update-Guide)
@@ -431,6 +445,6 @@ If you are new to Ray5 Pilot, start here:
 
 Ray5 Pilot controls a laser engraver. Always supervise laser operation, use proper eye protection, keep fire safety equipment nearby, and verify all settings and files before running a job.
 
-Changing machine settings can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
+Changing firmware settings can affect motion limits, homing, acceleration, travel, and laser behavior. Back up your settings first and change only values you understand.
 
 Do not expose Ray5 Pilot to the internet. The default local address is intended for local use.

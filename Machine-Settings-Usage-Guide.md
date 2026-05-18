@@ -1,14 +1,26 @@
-# Ray5 Pilot Machine Settings Usage Guide
+# Ray5 Pilot Firmware Settings Usage Guide
 
-This guide explains how to use the Ray5 Pilot **Machine Settings** page to view, back up, and carefully edit Ray5/GRBL controller settings.
+## Naming Note
 
-The Machine Settings page is intended for advanced users. These settings are stored on the laser controller, not just inside Ray5 Pilot.
+Firmware Settings was previously labeled Machine Settings. The route, API paths, and internal filenames may still use `machine_settings` or `/machine-settings` for compatibility.
+
+This page reads, backs up, and edits Ray5/GRBL controller firmware `$` settings.
+
+This guide explains how to use the Ray5 Pilot **Firmware Settings** page to view, back up, and carefully edit Ray5/GRBL controller settings.
+
+The Firmware Settings page is intended for advanced users. These settings are stored on the laser controller, not just inside Ray5 Pilot.
 
 ---
 
 ## Safety Warning
 
-Changing machine settings can affect motion limits, homing, acceleration, travel, laser behavior, and overall machine safety. Use at your own risk!
+## v1.1.2 Safety Note
+
+Do not change firmware settings during a job or during communication-loss safety lockout.
+
+If Ray5 Pilot recently lost communication during a possible active job, verify the Ray5 screen and machine state before using Firmware Settings.
+
+Changing firmware settings can affect motion limits, homing, acceleration, travel, laser behavior, and overall machine safety. Use at your own risk!
 
 Incorrect settings can cause:
 
@@ -33,9 +45,9 @@ After changing settings, test carefully with small movements and simple safe job
 
 ---
 
-## What the Machine Settings Page Does
+## What the Firmware Settings Page Does
 
-The Machine Settings page lets Ray5 Pilot read and edit Ray5/GRBL controller settings.
+The Firmware Settings page lets Ray5 Pilot read and edit Ray5/GRBL controller settings.
 
 It can:
 
@@ -48,7 +60,7 @@ It can:
 - Save only changed settings
 - Validate safe `$number=value` commands before sending them
 
-The Machine Settings page does **not** expose factory reset commands.
+The Firmware Settings page does **not** expose factory reset commands.
 
 Commands such as these are not provided on the page:
 
@@ -60,7 +72,7 @@ $RST=*
 
 ---
 
-## Opening the Machine Settings Page
+## Opening the Firmware Settings Page
 
 Start Ray5 Pilot and open the web interface:
 
@@ -71,7 +83,7 @@ http://127.0.0.1:5050
 Use the navigation link:
 
 ```text
-Machine Settings
+Firmware Settings
 ```
 
 The page should load a table of settings after reading the Ray5 controller.
@@ -80,12 +92,12 @@ The page should load a table of settings after reading the Ray5 controller.
 
 ## Before You Change Anything
 
-Before editing machine settings:
+Before editing firmware settings:
 
 1. Make sure the Ray5 is powered on.
 2. Make sure Ray5 Pilot shows the Ray5 as connected.
 3. Confirm System Check shows Ray5 HTTP/WebSocket status working.
-4. Open the Machine Settings page.
+4. Open the Firmware Settings page.
 5. Click **Refresh from Ray5**.
 6. Confirm settings appear in the table.
 7. Click **Download Backup**.
@@ -130,7 +142,7 @@ $131=360.000
 
 ## Understanding the Table
 
-The Machine Settings table includes:
+The Firmware Settings table includes:
 
 - Setting
 - Description
@@ -254,7 +266,7 @@ Ray5 Pilot shows a confirmation prompt with the exact commands that will be sent
 Example:
 
 ```text
-Apply 1 machine setting change?
+Apply 1 firmware setting change?
 
 $130=395
 
@@ -374,7 +386,7 @@ Be very careful with these settings.
 
 ## Suggested Safe Testing Method
 
-When testing a machine setting change:
+When testing a firmware setting change:
 
 1. Download a backup.
 2. Change only one setting.
@@ -395,7 +407,7 @@ To restore a setting:
 
 1. Open your backup text file.
 2. Find the original value.
-3. Enter that original value in the Machine Settings page.
+3. Enter that original value in the Firmware Settings page.
 4. Save only that changed row.
 5. Refresh from Ray5 to confirm the value was restored.
 
@@ -423,7 +435,7 @@ Do not change homing, limits, acceleration, or travel settings unless you unders
 
 Do not run a full-size job immediately after changing settings.
 
-Do not use machine settings as a substitute for proper job setup in your laser software.
+Do not use firmware settings as a substitute for proper job setup in your laser software.
 
 Do not attempt factory resets unless you fully understand the consequences and have a backup.
 
@@ -463,7 +475,7 @@ Check:
 
 ### Value Is Rejected
 
-Ray5 Pilot only allows safe numeric `$number=value` setting commands from the Machine Settings page.
+Ray5 Pilot only allows safe numeric `$number=value` setting commands from the Firmware Settings page.
 
 Rejected values may include:
 
@@ -488,7 +500,7 @@ Try:
 
 ## Summary
 
-The Machine Settings page is powerful and should be used carefully.
+The Firmware Settings page is powerful and should be used carefully.
 
 Best practice:
 

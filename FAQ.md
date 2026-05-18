@@ -6,6 +6,32 @@ Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver using th
 
 ---
 
+## v1.1.2 Questions
+
+### Why is it called Firmware Settings instead of Machine Settings?
+
+Firmware Settings reads, backs up, and edits Ray5/GRBL controller `$` settings stored in the controller firmware. It was previously labeled Machine Settings, but Firmware Settings is clearer and avoids confusion with Ray5 Pilot's normal Settings page.
+
+### What is communication-loss safety lockout?
+
+It is a conservative safety state that appears if Ray5 Pilot loses communication while a job may still be active or recently started. Verify the Ray5 screen and machine state before clearing it.
+
+### Why did SD auto-refresh stop during a job?
+
+SD auto-refresh pauses during active/busy states such as `Run`, `Hold`, `Jog`, `Door`, and communication-loss safety lockout. This avoids repeated SD list requests while the controller may be busy.
+
+### Why does Pause or Resume work even if the controller response is unusual?
+
+Pause and Resume use GRBL real-time commands: `!` and `~`. These commands may not return normal `ok` text from the Ray5/ESP3D HTTP endpoint even when the machine responds correctly.
+
+### Why does timelapse wait after a job ends?
+
+The Timelapse final frame delay lets the laser head finish parking before Ray5 Pilot captures one last frame. Set the delay to `0` for immediate stop/build behavior.
+
+### Why did a loaded timelapse disappear after I deleted it?
+
+If the currently loaded timelapse is deleted, Ray5 Pilot clears the Video / Camera card so the browser does not keep replaying stale cached media.
+
 ## General
 
 ### What is Ray5 Pilot?
@@ -22,7 +48,7 @@ It provides:
 - Watched folder auto-import
 - SD Card Files management
 - Manual Controls
-- Machine Settings
+- Firmware Settings
 - Live Console
 - Update tools
 - Workflow helpers for compatible laser software
@@ -183,7 +209,7 @@ Update: Unable to check
 This is informational only. To update, go to:
 
 ```text
-Settings → GitHub / Support
+Settings → Support
 ```
 
 ---
@@ -424,9 +450,9 @@ Diagonal buttons send one combined XY jog command.
 
 ---
 
-## Machine Settings
+## Firmware Settings
 
-### What does the Machine Settings page do?
+### What does the Firmware Settings page do?
 
 It reads and edits Ray5/GRBL controller settings.
 
@@ -440,11 +466,11 @@ It can:
 
 ---
 
-### Should I change Machine Settings?
+### Should I change Firmware Settings?
 
 Only if you understand the setting.
 
-Changing machine settings can affect:
+Changing firmware settings can affect:
 
 - motion
 - limits
@@ -467,7 +493,7 @@ Find the original line, such as:
 $130=400.000
 ```
 
-Then enter that value back into the Machine Settings page and save.
+Then enter that value back into the Firmware Settings page and save.
 
 ---
 
@@ -499,7 +525,7 @@ Use Imported Jobs or SD Card Files instead.
 
 ### Should I use console commands to change settings?
 
-Use the Machine Settings page instead whenever possible.
+Use the Firmware Settings page instead whenever possible.
 
 It provides backup, validation, and safer changed-only saves.
 
@@ -539,7 +565,7 @@ It does not install automatically.
 
 ### What does Update Ray5 Pilot do?
 
-When an update is available, the Settings GitHub / Support card can show:
+When an update is available, the Settings Support card can show:
 
 ```text
 Update Ray5 Pilot

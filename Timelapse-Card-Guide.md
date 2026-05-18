@@ -57,6 +57,7 @@ Important Settings include:
 - Snapshot interval
 - Playback FPS
 - Timelapse image source
+- Final frame delay after job ends
 
 The Dashboard Timelapse card controls starting, stopping, playing, and deleting timelapse files. The Settings page controls how timelapse capture behaves.
 
@@ -89,6 +90,28 @@ Do not use the camera’s normal login page. Use the direct stream or snapshot U
 ---
 
 ## Timelapse Settings Explained
+
+### Final frame delay after job ends
+
+The **Final frame delay after job ends (seconds)** setting waits briefly after a normal job completion before capturing one final timelapse frame.
+
+Default:
+
+```text
+3 seconds
+```
+
+Valid range:
+
+```text
+0 to 30 seconds
+```
+
+Use this when your G-code parks the laser head away from the material at the end of the job. The delay gives the park move time to complete so the final frame can show the finished work area.
+
+Set this value to `0` to keep immediate stop/build behavior.
+
+The delayed final frame is used only for normal job-mode completion. It is skipped for unsafe or uncertain stop reasons such as offline, alarm, door, sleep, not configured, or communication-loss safety lockout.
 
 ### Enable timelapse
 
@@ -510,3 +533,61 @@ Ray5 Idle stops and saves
 ```
 
 Use the Settings page to configure timelapse behavior, and use the Dashboard Timelapse card to start, stop, play, refresh, select, and delete timelapse files.
+
+## Manual Start / Stop Behavior
+
+Manual **Start Timelapse** only starts capture when Ray5 Pilot confirms the Ray5 is currently in `Run` state.
+
+If the Ray5 is not running, manual start is blocked with this message:
+
+```text
+Timelapse can only be manually started while the Ray5 is running.
+```
+
+Manual Start also checks that no timelapse is already active. If a timelapse is already armed, running, paused, stopping, or building, Ray5 Pilot blocks a second start with:
+
+```text
+Timelapse is already active.
+```
+
+When manual start is allowed, it uses the same job-mode behavior as automatically started timelapse sessions:
+
+- `Hold` pauses capture.
+- `Run` resumes capture.
+- `Idle` queues stop/save/build.
+- final-frame delay applies after normal completion.
+- duplicate stop/build protection remains active.
+
+Manual **Stop Timelapse** shows a confirmation prompt before stopping and saving/building output.
+
+Stop Timelapse can stop an active timelapse that is armed, running, or paused. If a timelapse is already stopping/building, Ray5 Pilot reports that stop is already in progress instead of starting another stop/build worker.
+
+## Background Stop / Save / Build Behavior
+
+Starting in v1.1.2, job-mode timelapse stop/save/build work runs in the background instead of blocking Dashboard status polling.
+
+Current behavior:
+
+```text
+Ray5 state changes to Idle or terminal state
+→ Ray5 Pilot queues timelapse stop/save/build in the background
+→ /api/status returns quickly
+→ Timelapse card updates after output is complete
+```
+
+Ray5 Pilot prevents duplicate stop/build workers for the same timelapse session. Duplicate stop/build requests are ignored and throttled in the log so the console remains readable.
+
+## Completed and Deleted Playback Behavior
+
+When a saved timelapse finishes playing in the Video / Camera card, Ray5 Pilot keeps the completed timelapse visible until live video is re-enabled, another timelapse is selected, or the loaded timelapse is deleted.
+
+If the currently loaded timelapse is deleted, Ray5 Pilot clears the stale playback from the Video / Camera card. This prevents the browser from replaying a deleted video from cached media.
+
+Expected behavior:
+
+```text
+Loaded timelapse is deleted
+→ Video / Camera card clears the video
+→ placeholder or deleted-file message appears
+→ deleted timelapse can no longer be replayed from the card
+```
