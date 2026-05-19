@@ -123,20 +123,21 @@ The EXE launcher does not:
 
 ---
 
-## GitHub Tracking Notes
+## Release ZIP Notes
 
-Ray5 Pilot's `.gitignore` can ignore general EXE/build artifacts while still allowing the official root launcher.
+Ray5 Pilot's `.gitignore` can ignore general EXE/build artifacts while still allowing the official launcher to be distributed in release ZIP assets.
 
 Expected behavior:
 
 ```text
-Ray5 Pilot.exe is allowed/tracked
+Ray5 Pilot.exe does not need to be tracked in git source history
+Ray5 Pilot.exe may be included in official release ZIP assets
 build/ and dist/ remain ignored
 *.spec remains ignored
 temporary launcher/build files remain ignored
 ```
 
-This keeps the repository clean while still allowing the official launcher file to be distributed.
+This keeps the repository clean while still allowing the official launcher file to be distributed to users.
 
 ---
 

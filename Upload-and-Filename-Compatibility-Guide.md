@@ -404,6 +404,27 @@ M190
 G1 E...
 ```
 
+### Bounds parsing and coordinate offsets
+
+Ray5 Pilot's job-bounds parser understands common laser coordinate behavior including:
+
+```text
+G90
+G91
+G92 X... Y...
+G92
+G92.1
+```
+
+Current parser behavior includes:
+
+- `G92 X/Y` remaps work coordinates without counting as motion.
+- Bare `G92` is treated as a non-motion coordinate reset for tracked axes.
+- `G92.1` clears the temporary G92 offset.
+- Laser-on motion bounds include both the segment start point and destination point.
+
+This helps prevent under-counted bounds when laser software resets the work coordinate system before cutting or engraving.
+
 ### G-code safety scan lines
 
 Controls how many lines Ray5 Pilot scans for unsafe printer-only commands.

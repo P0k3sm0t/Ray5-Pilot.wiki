@@ -533,39 +533,41 @@ It provides backup, validation, and safer changed-only saves.
 
 ## Updates
 
-### How does Check for Updates work?
+### How does update checking work?
 
-It compares the local `VERSION` file with:
+Ray5 Pilot checks the latest GitHub Release metadata:
 
 ```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
+https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest
 ```
+
+It compares the local `VERSION` file against the latest release tag.
+
+Update status refreshes automatically at startup and when the Settings page opens.
 
 ---
 
-### Does Check for Updates install anything?
+### Does automatic update checking install anything?
 
 No.
 
-It only checks the version.
+Update checking only reads release metadata and reports whether an official release is available/installable.
+
+It does not install anything until you click **Update Ray5 Pilot** and confirm.
 
 ---
 
 ### What does Download Latest Source do?
 
-It opens/downloads:
+It opens/downloads source for manual inspection or manual updating.
 
-```text
-https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip
-```
-
-It does not install automatically.
+This is separate from the built-in updater. Main-branch source downloads are useful for beta/experimental testing but are not used for automatic in-app installs.
 
 ---
 
 ### What does Update Ray5 Pilot do?
 
-When an update is available, the Settings Support card can show:
+When an official update is available and installable, the Settings Support card can show:
 
 ```text
 Update Ray5 Pilot
@@ -576,12 +578,30 @@ After user confirmation, Ray5 Pilot:
 - starts updater.py
 - shuts down app.py
 - backs up current source files
-- downloads main.zip
+- downloads the uploaded GitHub Release ZIP asset
+- verifies SHA-256 from a matching `*.sha256.txt` sidecar or GitHub release asset digest metadata
 - copies allowlisted files
 - preserves config/runtime folders
 - optionally runs pip install
 - restarts app.py
 - writes update status/logs
+
+The in-app updater blocks `main.zip` / `refs/heads/main` install paths.
+
+---
+
+### Why is an update available but the button is hidden?
+
+The release exists, but it is not installable.
+
+Common causes:
+
+- release ZIP asset is missing
+- checksum sidecar is missing and GitHub digest metadata is unavailable
+- checksum metadata is invalid
+- update check is cached and needs a refresh
+
+The Support card should explain that install is blocked instead of showing a false internet-access error.
 
 ---
 

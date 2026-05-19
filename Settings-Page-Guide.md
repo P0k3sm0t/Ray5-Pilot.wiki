@@ -1360,36 +1360,45 @@ Opens the Ray5 Pilot Wiki.
 https://github.com/P0k3sm0t/Ray5-Pilot/wiki
 ```
 
-### Check for Updates
+### Longer support
 
-Checks the local `VERSION` file against the main-branch `VERSION` file on GitHub.
-
-Check URL:
+Opens the Longer firmware/support download page.
 
 ```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
+https://eu.longer.net/pages/download-firmware
 ```
 
-This is informational only.
+### Update
 
-It does not:
+The Support card update area shows:
 
-- auto-download
-- auto-install
-- modify files
-- write config
-- update Ray5 Pilot
+- local version
+- update availability
+- update/install status message
+- **Update Ray5 Pilot** when an official release is installable
+- **Download Latest Source** for manual source downloads
+
+The manual **Check for Updates** button was removed. Ray5 Pilot checks automatically at startup, refreshes when Settings opens, and uses stale-safe cached refreshes while Settings remains open.
+
+Normal update checking uses the latest GitHub Release metadata:
+
+```text
+https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest
+```
+
+**Update Ray5 Pilot** only appears when:
+
+- local `VERSION` is older than the latest release tag
+- an uploaded release ZIP asset exists
+- a valid SHA-256 checksum is available from either a matching `*.sha256.txt` sidecar or GitHub release asset digest metadata
+
+The in-app updater blocks `main.zip` / `refs/heads/main` install paths. Main-branch source downloads are for manual/beta testing only.
 
 ### Download Latest Source
 
-Downloads the latest source ZIP from the main branch.
+Opens/downloads source manually. This does not install automatically, does not modify files, and does not update `config.json`.
 
-```text
-https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip
-```
-
-This opens/downloads the source ZIP. It does not install it automatically.
-
+Use this when you want to inspect files, try beta source manually, or avoid the built-in updater.
 ---
 
 # Saving Settings

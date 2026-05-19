@@ -495,19 +495,13 @@ Settings → Support
 
 ### How the Startup Check Works
 
-When Ray5 Pilot starts, it checks the main-branch `VERSION` file on GitHub once in the background.
-
-It compares:
+When Ray5 Pilot starts, it checks the latest GitHub Release metadata once in the background:
 
 ```text
-local VERSION
+https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest
 ```
 
-against:
-
-```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
-```
+It compares the local `VERSION` file against the latest release tag.
 
 The result is cached in memory and returned through `/api/status`.
 
@@ -519,17 +513,18 @@ Possible causes:
 
 - No internet connection.
 - GitHub is unreachable.
-- GitHub rate/network issue.
+- GitHub API rate limit or network issue.
 - Local firewall blocked the request.
 - Startup check timed out.
+- GitHub release metadata could not be read.
 
-You can still use:
+Open:
 
 ```text
-Settings → Support → Check for Updates
+Settings → Support
 ```
 
-to manually check again.
+to trigger a Settings-page refresh of the cached update status.
 
 ---
 
@@ -851,14 +846,7 @@ Open:
 Settings → Support
 ```
 
-Then use:
-
-```text
-Check for Updates
-Update Ray5 Pilot
-```
-
-if you want to update.
+If **Update Ray5 Pilot** is visible, use it to update.
 
 Do not update while a laser job is running or paused.
 

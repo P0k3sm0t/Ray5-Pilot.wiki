@@ -8,9 +8,9 @@ Ray5 Pilot is a local web controller for the Longer Ray5 using the ESP3D-style H
 
 ---
 
-## Current v1.1.2 Highlights
+## Current v1.1.5 Highlights
 
-Ray5 Pilot v1.1.2 adds several safety and reliability improvements that are documented throughout this wiki:
+Ray5 Pilot v1.1.5 includes the v1.1.2 safety/reliability improvements plus newer updater and G-code parser hardening documented throughout this wiki:
 
 - communication-loss safety lockout for active or recently started jobs
 - SD Card Files auto-refresh pause during active/busy machine states and communication-loss lockout
@@ -18,9 +18,14 @@ Ray5 Pilot v1.1.2 adds several safety and reliability improvements that are docu
 - configurable Timelapse final frame delay after normal job completion
 - improved live camera stream lifecycle handling
 - corrected Pause/Resume handling for GRBL real-time commands
-- stale/deleted timelapse playback cleanup
+- Settings Support card update checks that refresh automatically at startup and when Settings opens
+- official in-app updates limited to intentionally published tagged GitHub Release ZIP assets
+- SHA-256 verification using either a matching `*.sha256.txt` sidecar asset or GitHub release asset digest metadata
+- blocked in-app install from `main.zip` / `refs/heads/main` archives
+- improved G92, bare G92, and G92.1 bounds parsing, including laser-on segment start and destination points
+- `tools/safety_check.py` release validation for updater/parser hardening and local-only secret denylist support
 
-Start with the Status, Safety, SD Card Files, Timelapse, Manual Controls, and Troubleshooting guides for the most important v1.1.2 behavior changes.
+Start with the Status, Safety, SD Card Files, Timelapse, Manual Controls, Update, and Troubleshooting guides for the most important current behavior.
 
 ## Available Guides
 
@@ -60,7 +65,7 @@ This guide covers:
 - Optional `Ray5 Pilot.exe` launcher
 - Desktop shortcut setup
 - What the EXE launcher does and does not do
-- GitHub `.gitignore` notes for tracking the launcher EXE
+- release ZIP notes for including the launcher EXE without requiring git tracking
 - Troubleshooting launcher problems
 
 [Open the Launcher Options Guide](https://github.com/P0k3sm0t/Ray5-Pilot/wiki/Launcher-Options-Guide)
@@ -325,10 +330,10 @@ Use this guide to update Ray5 Pilot using either the built-in update workflow or
 
 This guide covers:
 
-- Check for Updates
-- Download Latest Source
-- Update Ray5 Pilot
-- Built-in updater flow
+- automatic/cached update checks
+- Download Latest Source for manual/beta source downloads
+- Update Ray5 Pilot for official tagged releases
+- built-in updater flow with SHA-256 verification
 - Preserved files and folders
 - Allowlisted update files
 - Update backups and logs
@@ -437,7 +442,7 @@ If you are new to Ray5 Pilot, start here:
 
 - [Ray5 Pilot GitHub Repository](https://github.com/P0k3sm0t/Ray5-Pilot)
 - [Open an Issue](https://github.com/P0k3sm0t/Ray5-Pilot/issues/new)
-- [Download Latest Source](https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip)
+- [Download Latest Source / main branch source ZIP](https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip) — for manual beta/source testing, not the in-app updater package
 
 ---
 

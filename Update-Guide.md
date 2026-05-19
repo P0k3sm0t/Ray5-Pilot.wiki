@@ -1,32 +1,21 @@
 # Ray5 Pilot Update Guide
 
-This guide explains how to update Ray5 Pilot using the built-in update tools or by manually downloading the latest source from GitHub.
+This guide explains how to update Ray5 Pilot using the built-in update workflow or by manually downloading source from GitHub.
 
 Ray5 Pilot supports two update paths:
 
-1. **Built-in update workflow** from the Settings page.
-2. **Manual update workflow** using the GitHub source ZIP.
+1. **Built-in update workflow** from the Settings page for official tagged releases.
+2. **Manual source workflow** for beta/testing builds or fully manual updates.
 
-The built-in updater is intended to make normal source/UI updates easier while preserving local configuration and runtime files.
+The built-in updater is intended for normal stable updates. It preserves local configuration and runtime files, and it only installs intentionally published GitHub Release ZIP assets that pass SHA-256 verification.
 
 ---
 
 ## Safety Notice
 
-## v1.1.2 Update Notes
-
-Ray5 Pilot v1.1.2 includes safety and reliability changes around communication loss, SD auto-refresh, camera stream lifecycle, timelapse background processing, final timelapse frames, and Pause/Resume command handling.
-
-After updating, review:
-
-- Status Card Guide for communication-loss safety lockout
-- SD Card Files Guide for auto-refresh pause behavior
-- Timelapse Card Guide for final frame delay and background stop/build behavior
-- Manual Controls Guide for Pause/Resume real-time command behavior
-
 Ray5 Pilot controls a laser engraver.
 
-Do not update while a laser job is running, paused, or actively connected in a way that could affect machine control.
+Do not update while a laser job is running, paused, actively firing, or in a state where restarting Ray5 Pilot could affect machine control.
 
 Before updating:
 
@@ -41,117 +30,130 @@ The update system is designed to preserve configuration and runtime folders, but
 
 ---
 
-## What the Built-In Updater Does
+## Current Update Model
+
+Official in-app updates now use **tagged GitHub Releases**.
+
+The in-app updater does **not** install from:
+
+```text
+main.zip
+refs/heads/main
+GitHub automatic source archive links
+intermediate main-branch commits
+```
+
+This means users only receive intentionally published release packages through the built-in updater.
+
+If someone wants to try beta/experimental code between official releases, they should use the manual source workflow instead.
+
+---
+
+## What the Settings Support Card Shows
 
 The Ray5 Pilot Settings page includes a **Support** card.
 
-It may contain:
+The left side contains useful project/support links:
 
 - GitHub Repository
 - Open an Issue
 - Wiki Home
-- Check for Updates
-- Download Latest Source
+- Longer support
+
+The right side contains update information/actions:
+
+- Version
+- Update available
 - Update Ray5 Pilot
+- Download Latest Source
+- status/update message
 
-The **Update Ray5 Pilot** button only appears after **Check for Updates** finds a newer version.
+The manual **Check for Updates** button was removed.
 
-The updater does not silently install updates.
+Update checks happen automatically:
 
-The updater only runs after:
+- once at startup
+- when the Settings page opens
+- periodically while Settings remains open, using stale-safe cached checks
 
-1. You click **Check for Updates**.
-2. Ray5 Pilot detects a newer main-branch version.
-3. You click **Update Ray5 Pilot**.
-4. You confirm the warning prompt.
-
----
-
-## How Check for Updates Works
-
-The **Check for Updates** button compares:
-
-```text
-Your local VERSION file
-```
-
-against:
-
-```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
-```
-
-This means the update checker looks at the current version number on the GitHub `main` branch.
-
-Example:
-
-```text
-Local VERSION: 1.0.9
-GitHub main VERSION: 1.0.9.1
-```
-
-Result:
-
-```text
-Source update available: 1.0.9.1
-```
-
-If both versions match:
-
-```text
-Ray5 Pilot source is up to date.
-```
-
-### Version Format
-
-Ray5 Pilot supports dotted numeric versions such as:
-
-```text
-1.0.9
-1.0.9.1
-1.0.10
-1.1.0
-v1.0.9.1
-```
-
-Examples:
-
-```text
-1.0.9 == 1.0.9.0
-1.0.9 < 1.0.9.1
-1.0.9.1 < 1.0.10
-v1.0.9.1 == 1.0.9.1
-```
+The **Update Ray5 Pilot** button appears only when an update is available **and** the release package is installable.
 
 ---
 
-## How Download Latest Source Works
+## How Update Checking Works
 
-The **Download Latest Source** link opens the latest source ZIP from the GitHub `main` branch:
+Ray5 Pilot checks the latest GitHub Release metadata:
 
 ```text
-https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip
+https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest
 ```
 
-This only downloads the source ZIP.
+It compares:
 
-It does not:
+```text
+local VERSION
+```
 
-- install the update
-- replace files
-- restart Ray5 Pilot
-- change `config.json`
-- run any commands
+against the latest release tag, for example:
 
-Use this option if you want to update manually.
+```text
+V1.1.5
+```
+
+If the latest release tag is newer than the local `VERSION`, Ray5 Pilot reports an update is available.
+
+The update check is allowed to show that an update exists even if in-app installation is blocked because the release package or checksum metadata is missing.
 
 ---
 
-# Built-In Update Workflow
+## Installability Requirements
 
-Use this workflow when you want Ray5 Pilot to update itself.
+For **Update Ray5 Pilot** to appear, the latest GitHub Release must include an uploaded release ZIP asset, for example:
 
-## Step 1: Open Settings
+```text
+Ray5-Pilot-v1.1.5.zip
+```
+
+The release must also provide a valid SHA-256 checksum from either:
+
+1. a matching sidecar checksum asset, preferred:
+
+```text
+Ray5-Pilot-v1.1.5.zip.sha256.txt
+```
+
+2. or GitHub release asset digest metadata:
+
+```text
+digest: sha256:<hash>
+```
+
+Ray5 Pilot accepts common sidecar formats such as:
+
+```text
+<hash>
+<hash>  Ray5-Pilot-v1.1.5.zip
+SHA256=<hash>
+sha256:<hash>
+```
+
+If no valid checksum is available:
+
+- `update_available` may still be true
+- `checksum_available` will be false
+- `update_installable` will be false
+- the Update Ray5 Pilot button will remain hidden
+- the status message will explain that install is blocked because the release ZIP/checksum metadata is missing
+
+This is not an internet failure. It means the release is missing install metadata.
+
+---
+
+## Built-In Update Workflow
+
+Use this workflow when you want Ray5 Pilot to update itself to an official tagged release.
+
+### Step 1: Open Settings
 
 Start Ray5 Pilot and open:
 
@@ -165,27 +167,21 @@ Then go to:
 Settings → Support
 ```
 
-## Step 2: Check for Updates
+### Step 2: Wait for Update Status
 
-Click:
+The Support card refreshes update status automatically.
 
-```text
-Check for Updates
-```
+If no update is available, Ray5 Pilot will show that it is up to date.
 
-If no update is available, Ray5 Pilot will show:
-
-```text
-Ray5 Pilot source is up to date.
-```
-
-If an update is available, Ray5 Pilot will show an update message and reveal:
+If an update is available and installable, Ray5 Pilot will show:
 
 ```text
 Update Ray5 Pilot
 ```
 
-## Step 3: Click Update Ray5 Pilot
+If an update is available but not installable, the card will explain that the release ZIP/checksum metadata is missing or incomplete.
+
+### Step 3: Click Update Ray5 Pilot
 
 Click:
 
@@ -199,13 +195,14 @@ The confirmation warning explains that Ray5 Pilot will:
 
 - shut down
 - back up current files
-- download the latest source
-- update app files
+- download the tagged release ZIP asset
+- verify SHA-256
+- update allowlisted app files
 - restart
 
 Do not continue if a laser job is running.
 
-## Step 4: Confirm the Update
+### Step 4: Confirm the Update
 
 After confirmation:
 
@@ -213,16 +210,17 @@ After confirmation:
 2. The main `app.py` shuts down.
 3. `updater.py` waits for the main app to exit.
 4. `updater.py` backs up current source files.
-5. `updater.py` downloads the latest `main.zip`.
-6. `updater.py` extracts the downloaded ZIP.
-7. `updater.py` copies only allowed source/UI files.
-8. `updater.py` preserves config and runtime folders.
-9. `updater.py` optionally runs `pip install -r requirements.txt`.
-10. `updater.py` restarts `app.py`.
+5. `updater.py` downloads the official GitHub Release ZIP asset.
+6. `updater.py` verifies the ZIP SHA-256 using `--expected-sha256`.
+7. `updater.py` extracts the downloaded ZIP.
+8. `updater.py` copies only allowed source/UI files.
+9. `updater.py` preserves config and runtime folders.
+10. `updater.py` optionally runs `pip install -r requirements.txt`.
+11. `updater.py` restarts `app.py`.
 
 On Windows, Ray5 Pilot restarts in a new console window so `CTRL + C` should stop the restarted app normally.
 
-## Step 5: Wait for the Settings Page to Refresh
+### Step 5: Wait for the Settings Page to Refresh
 
 After update starts, the Settings page will show:
 
@@ -244,14 +242,14 @@ When Ray5 Pilot is reachable again, the Settings page reloads.
 
 If it does not reconnect automatically, refresh the page manually after Ray5 Pilot restarts.
 
-## Step 6: Confirm Update Result
+### Step 6: Confirm Update Result
 
 After restart, the Support card should show the last update result.
 
 Success example:
 
 ```text
-Ray5 Pilot updated successfully to 1.0.9.1.
+Ray5 Pilot updated successfully to 1.1.5.
 ```
 
 Failure example:
@@ -296,6 +294,8 @@ tmp_app_err.log
 real runtime files
 ```
 
+`Ray5 Pilot.exe` may be included in release ZIP assets for user convenience, but it does not need to be tracked in git source history.
+
 ---
 
 # Files the Updater Can Replace
@@ -309,6 +309,7 @@ README.md
 VERSION
 .gitignore
 app.py
+updater.py
 camera_manager.py
 config.example.json
 config_manager.py
@@ -319,6 +320,8 @@ calibrate_camera.py
 ray5_status_monitor.py
 gcode_safety.py
 requirements.txt
+tools/safety_check.py
+tools/secret_terms.local.example.txt
 web/templates/index.html
 web/templates/setup.html
 web/templates/camera_calibration.html
@@ -350,7 +353,7 @@ Temporary download/extract folder:
 update_work/
 ```
 
-This may contain the downloaded source ZIP and extracted source folder during update.
+This may contain the downloaded release ZIP, checksum sidecar, and extracted release folder during update.
 
 ## update_backups
 
@@ -387,25 +390,28 @@ Use this folder when troubleshooting update problems.
 
 ---
 
-# Manual Update Workflow
+# Manual Source Workflow
 
-Use manual update if:
+Use manual source updates if:
 
 - You do not want Ray5 Pilot to update itself.
 - The built-in updater fails.
 - You want to inspect files before replacing them.
 - You are using a custom/local modified copy.
+- You want to try beta/experimental code between official releases.
 - You prefer full control.
 
-## Step 1: Download Latest Source
+## Step 1: Download Source
 
-Open:
+For stable releases, use the GitHub Release page and download the uploaded release ZIP asset.
+
+For beta/experimental testing, download the main-branch source ZIP:
 
 ```text
 https://github.com/P0k3sm0t/Ray5-Pilot/archive/refs/heads/main.zip
 ```
 
-This downloads the latest source from the GitHub `main` branch.
+Manual source downloads are not the same thing as the in-app updater package.
 
 ## Step 2: Stop Ray5 Pilot
 
@@ -443,16 +449,18 @@ logs/
 
 ## Step 4: Extract the ZIP
 
-Extract:
+Extract the downloaded ZIP.
 
-```text
-Ray5-Pilot-main.zip
-```
-
-It will usually create a folder like:
+GitHub main branch source archives usually create a folder like:
 
 ```text
 Ray5-Pilot-main
+```
+
+Release ZIP assets usually create a folder like:
+
+```text
+Ray5-Pilot-v1.1.5
 ```
 
 ## Step 5: Copy Updated Source Files
@@ -479,6 +487,7 @@ calibrate_camera.py
 ray5_status_monitor.py
 gcode_safety.py
 requirements.txt
+tools/
 web/
 ```
 
@@ -528,13 +537,13 @@ or in PowerShell:
 Get-Content .\VERSION
 ```
 
-Then open Ray5 Pilot and use:
+Then open:
 
 ```text
-Settings → Support → Check for Updates
+Settings → Support
 ```
 
-It should report that Ray5 Pilot source is up to date if your local version matches GitHub main.
+The Support card should report that Ray5 Pilot is up to date if your local version matches the latest GitHub Release tag.
 
 ---
 
@@ -545,26 +554,43 @@ For local testing, you can temporarily lower the local `VERSION` file.
 Example:
 
 ```powershell
-Set-Content -Path .\VERSION -Value "1.0.9"
+Set-Content -Path .\VERSION -Value "1.1.4"
 ```
 
-If GitHub main is:
+If the latest GitHub Release is:
 
 ```text
-1.0.9.1
+V1.1.5
 ```
 
-then **Check for Updates** should detect:
+then the Support card or API should detect:
 
 ```text
-Source update available: 1.0.9.1
+Update available: 1.1.5
+```
+
+The install button appears only if the release ZIP and checksum metadata are available.
+
+Useful API check:
+
+```powershell
+curl.exe -L "http://127.0.0.1:5050/api/github/check-updates?mode=refresh&force=true"
+```
+
+Expected when testing from an older local version:
+
+```json
+"update_available": true
+"checksum_available": true
+"update_installable": true
+"checksum_source": "sidecar"
 ```
 
 After the test, restore or update the version as needed.
 
 ## Important Test Warning
 
-Running the actual updater will replace local source files with the current GitHub main source.
+Running the actual updater will replace local source files with the current tagged release ZIP asset.
 
 Before testing the full update:
 
@@ -581,19 +607,15 @@ Before testing the full update:
 
 Check:
 
-- Click **Check for Updates** first.
-- Local version must be lower than GitHub main `VERSION`.
+- Local version must be lower than the latest GitHub Release tag.
+- The latest GitHub Release must include an uploaded `Ray5-Pilot-vX.X.X.zip` asset.
+- The release should include a matching `Ray5-Pilot-vX.X.X.zip.sha256.txt` asset, or GitHub must expose release asset digest metadata.
 - Internet access must be available.
-- GitHub raw VERSION URL must be reachable.
+- GitHub Releases API must be reachable.
 - Browser cache may need refresh.
+- The Support card may still be using a cached result; force refresh with the API command above.
 
-Test URL:
-
-```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
-```
-
-## Check for Updates Says Up to Date When It Should Not
+## Update Check Says Up to Date When It Should Not
 
 Check local version:
 
@@ -601,22 +623,47 @@ Check local version:
 Get-Content .\VERSION
 ```
 
-Check remote version:
+Check the latest release:
 
-```text
-https://raw.githubusercontent.com/P0k3sm0t/Ray5-Pilot/main/VERSION
+```powershell
+curl.exe -L "https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest" | rg -n "tag_name|name|browser_download_url|digest"
 ```
 
-Make sure the remote version is actually newer.
+Make sure the latest release tag is actually newer.
 
 Example:
 
 ```text
-Local: 1.0.9
-Remote: 1.0.9.1
+Local: 1.1.4
+Latest release tag: V1.1.5
 ```
 
 This should show an update.
+
+## Update Available But Install Button Does Not Appear
+
+This usually means the release exists but is not installable.
+
+Check that the latest GitHub Release has:
+
+```text
+Ray5-Pilot-vX.X.X.zip
+Ray5-Pilot-vX.X.X.zip.sha256.txt
+```
+
+or that the release asset includes GitHub digest metadata:
+
+```text
+digest: sha256:<hash>
+```
+
+If the ZIP or checksum metadata is missing, Ray5 Pilot should show an update-available message but keep the install button hidden.
+
+## Update Check Was Rate-Limited
+
+If GitHub returns HTTP 403/rate-limit, Ray5 Pilot should show a rate-limit message instead of a false internet-access warning.
+
+Wait and try again later.
 
 ## Update Starts But Browser Does Not Refresh
 
@@ -656,7 +703,11 @@ Then check the matching log file listed inside it.
 Common causes:
 
 - No internet connection
-- GitHub download failed
+- GitHub API or download failed
+- GitHub API rate limit
+- release ZIP asset missing
+- checksum sidecar/digest missing
+- checksum mismatch
 - ZIP extraction failed
 - File permission issue
 - App files locked
@@ -691,12 +742,13 @@ Stop the job and wait for the machine to become Idle or disconnect before updati
 
 # Recommended Update Practices
 
-- Use **Check for Updates** before downloading manually.
+- Let the Support card refresh update status before updating.
 - Do not update during a laser job.
 - Keep backups of important local files.
 - Keep `config.json` private.
 - Review update logs after testing new updater behavior.
-- Use manual update if you have heavily modified local source files.
+- Use manual source updates if you have heavily modified local source files.
+- Use manual source downloads for beta/experimental builds between official releases.
 - Test after updating with a small safe movement or simple job.
 - Confirm camera, SD files, and status still work after update.
 
@@ -709,11 +761,13 @@ Ray5 Pilot supports both built-in and manual update workflows.
 Built-in update:
 
 ```text
-Check for Updates
+Open Settings → Support
+Wait for automatic update check
 Update Ray5 Pilot
 Confirm
 Backup
-Download main.zip
+Download tagged release ZIP asset
+Verify SHA-256
 Copy allowlisted files
 Preserve config/runtime folders
 Restart app.py
@@ -723,7 +777,7 @@ Show success/failure status
 Manual update:
 
 ```text
-Download Latest Source
+Download source or release ZIP manually
 Stop Ray5 Pilot
 Back up current folder
 Extract ZIP
