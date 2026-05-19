@@ -2,29 +2,15 @@
 
 This guide explains the Ray5 Pilot **Status** card on the Dashboard, what each field means, how the System Check works, and how to use the information for troubleshooting.
 
-The Status card is the main place to quickly confirm whether Ray5 Pilot can communicate with the Ray5, whether live status is working, whether the camera is configured, and whether a source update is available.
+The Status card is the main place to quickly confirm whether Ray5 Pilot can communicate with the Ray5, whether live status is working, whether the camera is configured, whether timelapse is active, and whether a Ray5 Pilot update is available.
 
 ---
 
 ## Safety Notice
 
-## v1.1.2 Status Behavior Notes
-
-The Status card now helps surface safety and update state more clearly.
-
-Important v1.1.2 behavior:
-
-- shows communication-loss safety lockout when Ray5 Pilot loses communication during a possible active job
-- provides **Clear Safety Lockout** only as a user acknowledgement after checking the machine
-- reports Ray5 Pilot version/update state separately from machine communication state
-- continues status/WebSocket reconnect attempts during lockout
-- keeps `/api/status` responsive while timelapse stop/save/build work runs in the background
-
-The **Update** field refers to Ray5 Pilot software update status. The communication-loss warning refers to Ray5/machine communication safety and active-job uncertainty.
-
 Ray5 Pilot controls a laser engraver.
 
-The Status card is informational only, but the information shown there can affect how you decide to use machine controls.
+The Status card is informational, but the information shown there can affect how you decide to use machine controls.
 
 Before running a job:
 
@@ -36,6 +22,55 @@ Before running a job:
 - Never leave the laser unattended.
 
 If status information looks wrong or stale, stop and troubleshoot before running a job.
+
+---
+
+## v1.1.6 Status Behavior Notes
+
+Ray5 Pilot v1.1.6 improves how the Status card behaves during larger SD uploads and Upload+Run operations.
+
+Important v1.1.6 behavior:
+
+- The Status card can now show **Uploading / Busy** immediately when Upload, Upload+Run, or SD Upload is started.
+- During large SD writes, temporary Ray5 HTTP/WebSocket pauses are treated as an expected upload-busy period instead of an immediate offline failure.
+- Upload+Run can verify that the uploaded file appeared on the SD card after a timeout/reconnect before blocking the start.
+- Ray5 Pilot still returns to normal offline/communication-loss behavior if the upload-busy grace window expires and the Ray5 remains unreachable.
+- A **Timelapse** line is now shown in the Status card.
+- The Status card may show `Source: upload_busy` while Ray5 is busy accepting/writing an upload.
+
+This does not disable real safety behavior. Alarms, real offline states, and communication-loss lockout still matter after the upload-busy window clears or expires.
+
+---
+
+## v1.1.5 Status / Update Behavior Notes
+
+Ray5 Pilot v1.1.5 hardened update and parser behavior that can also be surfaced through the Status card and update state.
+
+Important v1.1.5 behavior:
+
+- Update checks use tagged GitHub Release metadata, not random main-branch commits.
+- In-app updates require an uploaded release ZIP asset and valid SHA-256 verification.
+- Ray5 Pilot supports `*.sha256.txt` checksum sidecar assets and can fall back to GitHub release asset digest metadata.
+- `main.zip` / `refs/heads/main` branch archives are blocked from in-app install.
+- GitHub 403/rate-limit update-check failures should show clearer messages.
+- G-code bounds parsing now handles G92, bare G92, and G92.1 more accurately.
+- Laser-on movement bounds include both the segment start point and destination point.
+
+---
+
+## v1.1.2 Status Behavior Notes
+
+The Status card helps surface safety and update state more clearly.
+
+Important v1.1.2 behavior:
+
+- Shows communication-loss safety lockout when Ray5 Pilot loses communication during a possible active job.
+- Provides **Clear Safety Lockout** only as a user acknowledgement after checking the machine.
+- Reports Ray5 Pilot version/update state separately from machine communication state.
+- Continues status/WebSocket reconnect attempts during lockout.
+- Keeps `/api/status` responsive while timelapse stop/save/build work runs in the background.
+
+The **Update** field refers to Ray5 Pilot software update status. The communication-loss warning refers to Ray5/machine communication safety and active-job uncertainty.
 
 ---
 
@@ -57,8 +92,10 @@ The Status card is intended to give a fast overview of:
 - Current position
 - Feed and laser output values
 - Alarm/job state
+- Timelapse state
 - Connection state
 - Live status source
+- Upload-busy state during large uploads
 - System Check results
 - Ray5 Pilot version
 - Update status
@@ -87,8 +124,34 @@ If this warning appears, Ray5 Pilot is saying:
 
 ```text
 Communication was lost while a job may have been active. Verify the Ray5 screen and machine state before continuing.
+```
 
-## Main Status Fields
+### What To Do
+
+1. Look at the Ray5 screen.
+2. Confirm whether the machine is still moving, paused, alarmed, or idle.
+3. Confirm the laser is off unless you intentionally expect it to be on.
+4. Do not assume the job stopped just because Ray5 Pilot lost connection.
+5. Use **Clear Safety Lockout** only after you have verified the real machine state.
+
+### Upload-Busy Is Different From Communication-Loss Lockout
+
+During a large Upload or Upload+Run, the Ray5 may pause normal HTTP/WebSocket responsiveness while it writes the file to SD.
+
+In v1.1.6 and newer, Ray5 Pilot can show this as:
+
+```text
+Source: upload_busy
+Connection: Busy / Uploading
+```
+
+This is not the same as a true communication-loss lockout. It means Ray5 Pilot knows it is in an upload/write flow and is temporarily suppressing false offline status during the expected busy window.
+
+If the busy window expires and Ray5 is still unreachable, normal offline/communication-loss behavior resumes.
+
+---
+
+# Main Status Fields
 
 The upper part of the Status card shows live machine information when available.
 
@@ -116,6 +179,7 @@ Hold
 Alarm
 Door
 Sleep
+Uploading
 Offline
 Unknown
 ```
@@ -134,6 +198,7 @@ Common states:
 | Alarm | Controller is in alarm state |
 | Door | Door/safety state reported by firmware |
 | Sleep | Controller sleep state |
+| Uploading | Ray5 Pilot is uploading/writing a file or waiting for upload recovery |
 | Offline | Ray5 Pilot does not currently have live status |
 | Unknown | State could not be determined |
 
@@ -151,6 +216,8 @@ Offline
 ```
 
 unless you know exactly why it is showing that state.
+
+If the state shows **Uploading**, wait for the upload or Upload+Run flow to finish.
 
 ---
 
@@ -183,6 +250,7 @@ Possible causes:
 - Wrong WebSocket port.
 - Wrong WebSocket path/subprotocol.
 - Ray5 Pilot started before the Ray5 was ready.
+- Ray5 is temporarily busy writing a larger SD upload.
 
 ---
 
@@ -332,6 +400,68 @@ This may be based on live status, Ray5 state, or Ray5 Pilot job control context.
 
 ---
 
+## Timelapse
+
+### What It Means
+
+The **Timelapse** field shows the current Ray5 Pilot timelapse state from the dashboard Status card.
+
+Possible values:
+
+```text
+Disabled
+Idle
+Armed
+Running
+Paused
+Saving
+Error
+—
+```
+
+### Common Values
+
+| Timelapse value | Meaning |
+|---|---|
+| Disabled | Timelapse is disabled in Settings |
+| Idle | Timelapse is enabled but not currently active |
+| Armed | Timelapse is waiting for the Ray5 to enter Run before capture starts |
+| Running | Timelapse capture is active |
+| Paused | Timelapse capture is paused, usually because the machine is in Hold |
+| Saving | Timelapse is stopping, saving, or building the video |
+| Error | A timelapse error was reported |
+| — | Timelapse state is unavailable |
+
+### Why It Matters
+
+This lets you confirm whether timelapse is actually armed or capturing without looking only at the separate Timelapse card.
+
+If timelapse is enabled and you start a job from Upload+Run or SD Start, the Status card may show:
+
+```text
+Timelapse: Armed
+```
+
+Then, when the Ray5 enters Run:
+
+```text
+Timelapse: Running
+```
+
+If the job pauses:
+
+```text
+Timelapse: Paused
+```
+
+When stopping/building:
+
+```text
+Timelapse: Saving
+```
+
+---
+
 ## Connection
 
 ### What It Means
@@ -342,12 +472,19 @@ Common values:
 
 ```text
 Online
+Busy / Uploading
 Offline
 ```
 
 ### Online
 
 Ray5 Pilot has valid live communication/status.
+
+### Busy / Uploading
+
+Ray5 Pilot is currently uploading or verifying an SD upload. Temporary missing live packets can be expected during this period, especially with larger files.
+
+This is not automatically a real network failure.
 
 ### Offline
 
@@ -367,6 +504,7 @@ Examples:
 
 ```text
 live_websocket
+upload_busy
 fallback_offline
 synthetic
 ```
@@ -374,6 +512,12 @@ synthetic
 ### live_websocket
 
 Best state. Ray5 Pilot is using real live WebSocket status from the Ray5.
+
+### upload_busy
+
+Ray5 Pilot is in a known upload/write/recovery flow.
+
+During this state, Ray5 may temporarily stop responding while accepting or writing the file to SD. Ray5 Pilot keeps the Status card in an upload-busy state instead of immediately switching to offline.
 
 ### fallback_offline
 
@@ -428,9 +572,11 @@ Last Update shows when Ray5 Pilot last updated the status data.
 
 If the timestamp is old or not changing, live status may be stale.
 
+During a known upload-busy period, live status may pause temporarily while Ray5 writes to SD.
+
 ### Troubleshooting
 
-If Last Update stops updating:
+If Last Update stops updating outside of Upload/Upload+Run:
 
 - Confirm Ray5 is powered on.
 - Confirm Ray5 is on the network.
@@ -450,7 +596,7 @@ The Version field shows the current Ray5 Pilot app version read from the root `V
 Example:
 
 ```text
-Version: 1.0.9.2
+Version: 1.1.6
 ```
 
 ### Why It Matters
@@ -477,7 +623,7 @@ Examples:
 ```text
 Update: Checking...
 Update: Up to date
-Update: Update available: 1.0.9.3
+Update: Update available: 1.1.6
 Update: Unable to check
 ```
 
@@ -503,6 +649,10 @@ https://api.github.com/repos/P0k3sm0t/Ray5-Pilot/releases/latest
 
 It compares the local `VERSION` file against the latest release tag.
 
+For in-app installability, Ray5 Pilot expects an uploaded release ZIP asset and valid SHA-256 verification. The preferred checksum path is a matching `*.sha256.txt` sidecar asset, with GitHub release asset digest metadata as fallback.
+
+Ray5 Pilot does not install branch archives such as `main.zip` or `refs/heads/main`.
+
 The result is cached in memory and returned through `/api/status`.
 
 Ray5 Pilot does not check GitHub every time the Status card refreshes.
@@ -514,6 +664,9 @@ Possible causes:
 - No internet connection.
 - GitHub is unreachable.
 - GitHub API rate limit or network issue.
+- No GitHub Release exists for the latest version.
+- The GitHub Release is missing the uploaded release ZIP asset.
+- The release ZIP is missing checksum metadata.
 - Local firewall blocked the request.
 - Startup check timed out.
 - GitHub release metadata could not be read.
@@ -672,6 +825,8 @@ Check:
 
 If Ray5 Pilot starts before the Ray5 is powered on, SD Card Files should update after the Ray5 becomes reachable.
 
+During large Upload or Upload+Run operations, SD listing may be skipped, delayed, serialized, or retried to avoid overlapping `/files` requests while Ray5 is busy writing to SD.
+
 ---
 
 ## Camera URL Configured
@@ -760,12 +915,13 @@ Feed: 0
 Laser: 0
 Alarm: Clear
 Job: Idle
+Timelapse: Disabled
 Connection: Online
 
 Source: live_websocket
 Coordinate source: WPos + MPos
 Last update: current timestamp
-Version: 1.0.9.2
+Version: 1.1.6
 Update: Up to date
 
 System Check:
@@ -778,7 +934,23 @@ Camera URL configured: Yes
 Camera test passed: Yes
 ```
 
-The exact values depend on your machine state and camera setup.
+The exact values depend on your machine state, camera setup, and timelapse settings.
+
+---
+
+# What the Status Card May Show During Upload
+
+During a larger Upload or Upload+Run, a healthy setup may temporarily show:
+
+```text
+State: Uploading
+Connection: Busy / Uploading
+Source: upload_busy
+```
+
+This means Ray5 Pilot knows an upload/write operation is active.
+
+Ray5 may temporarily stop replying to normal status or file-list requests during this period. Ray5 Pilot should wait, verify, or retry instead of immediately treating this as a true offline state.
 
 ---
 
@@ -814,6 +986,20 @@ Check:
 - No guest Wi-Fi isolation.
 - No extender subnet issue.
 
+## Status Shows Uploading / Busy
+
+This is expected during Upload, Upload+Run, or SD Upload.
+
+If it clears after the upload or after the job starts, no action is needed.
+
+If it stays stuck for a long time:
+
+- Check whether the file is large and still writing.
+- Check whether the file appeared in SD Card Files.
+- Refresh the Dashboard.
+- Check the Live Console for upload verification or timeout messages.
+- Power-cycle the Ray5 only if it appears truly stuck and the machine is safe.
+
 ## HTTP Reachable Is Yes but WebSocket Is No
 
 Check:
@@ -848,7 +1034,7 @@ Settings → Support
 
 If **Update Ray5 Pilot** is visible, use it to update.
 
-Do not update while a laser job is running or paused.
+Do not update while a laser job is running, paused, uploading, or saving timelapse output.
 
 ---
 
@@ -865,6 +1051,18 @@ Ray5 HTTP reachable: Yes
 Ray5 WebSocket reachable: Yes
 PAGEID captured: Yes
 SD card list working: Yes
+```
+
+If using timelapse, also check:
+
+```text
+Timelapse: Disabled
+```
+
+or, if enabled and ready:
+
+```text
+Timelapse: Idle
 ```
 
 If using camera overlay or timelapse, also check:
@@ -886,6 +1084,9 @@ Before updating Ray5 Pilot, check:
 ```text
 State is not Run
 State is not Hold
+State is not Uploading
+Timelapse is not Running
+Timelapse is not Saving
 ```
 
 ---
@@ -902,7 +1103,9 @@ It tells you:
 - whether SD card listing is working
 - whether camera setup is valid
 - what state the Ray5 is in
+- whether Upload/Upload+Run is in a known busy state
+- whether timelapse is disabled, idle, armed, running, paused, saving, or unavailable
 - what version of Ray5 Pilot is running
-- whether a source update is available
+- whether a Ray5 Pilot update is available
 
-Use it before jogging, framing, uploading, running jobs, changing settings, or troubleshooting.
+Use it before jogging, framing, uploading, running jobs, changing settings, updating Ray5 Pilot, or troubleshooting.
