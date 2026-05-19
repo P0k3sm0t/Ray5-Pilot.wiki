@@ -1,533 +1,622 @@
-# Ray5 Pilot Video / Camera Card Guide
+# Ray5 Pilot Video / Camera Guide
 
-This guide explains the Ray5 Pilot **Video / Camera** card on the Dashboard, including live video, the disabled-video placeholder, pop-out video, timelapse playback, snapshots, and common troubleshooting steps.
+This guide explains the Ray5 Pilot **Video / Camera** card, live video behavior, snapshots, **Open Video**, camera setup, and common troubleshooting steps.
 
-The Video / Camera card is used for monitoring the work area, viewing the camera feed, taking snapshots, and playing timelapse videos.
+Ray5 Pilot can use a configured camera stream to show the laser bed, capture snapshots, support overlay/calibration workflows, and provide timelapse frames if timelapse is configured to use the camera.
 
 ---
 
 ## Safety Notice
 
-The camera feed is a visual aid only. It is not a replacement for direct supervision.
+A camera view is a helpful reference, but it is not a replacement for direct supervision.
 
-Before running a laser job:
+Before running the laser:
 
-- Confirm the machine is physically safe.
-- Confirm the laser head path is clear.
-- Confirm the material is positioned correctly.
-- Confirm the file is correct.
-- Keep eye protection, enclosure, ventilation, air assist, and fire safety in place.
+- Verify the actual machine position.
+- Verify the workpiece is correctly placed.
+- Verify the camera is showing the current live scene, not an old/stale frame.
+- Use proper laser eye protection, enclosure, ventilation, air assist, and fire safety.
 - Never leave the laser unattended.
 
-Do not rely on the camera feed alone to determine whether a laser job is safe.
+If the camera image looks frozen, delayed, wrong, or stale, stop and troubleshoot before relying on it.
 
 ---
 
-## Where the Video / Camera Card Is Located
+## v1.1.6 Notes
 
-The Video / Camera card is on the Ray5 Pilot Dashboard.
-
-In the current Dashboard layout, it appears in the middle dashboard row beside:
+Ray5 Pilot v1.1.6 changed the user-facing video button name:
 
 ```text
-Status
-Manual Controls
+Old label: Pop Out Video
+New label: Open Video
 ```
 
-The card can show:
+The behavior did not change. **Open Video** still opens the live camera/video view in a separate window.
 
-- Live camera feed
-- Disabled-video placeholder
-- Timelapse playback
-- Timelapse final frame after playback ends
-- Pop-out live video placeholder state
-- Camera/snapshot messages
+v1.1.6 also improved Dashboard status behavior during large Upload, Upload+Run, and SD Upload operations. This matters because the Status card may now show:
 
----
+```text
+Source: upload_busy
+Connection: Busy / Uploading
+```
 
-## What the Video / Camera Card Does
-
-The Video / Camera card is used for:
-
-- Watching the live camera feed
-- Enabling or disabling dashboard video preview
-- Opening the live camera feed in a pop-out window
-- Viewing timelapse playback
-- Keeping the final timelapse frame visible after playback ends
-- Taking camera snapshots if snapshot controls are available
-- Providing a visual reference for overlay/camera workflows
+while the Ray5 is busy writing a file to SD. This is expected and is separate from the camera/video state.
 
 ---
 
-## v1.1.2 Stream Lifecycle Notes
+# Video / Camera Card Overview
 
-Ray5 Pilot now centralizes Dashboard live-video start/stop behavior to reduce duplicate or stale `/camera/stream` requests.
+The Dashboard Video / Camera card is used for:
 
-Important behavior:
+- Viewing the configured camera stream.
+- Opening the camera stream in a separate window.
+- Taking snapshots.
+- Opening the latest processed snapshot.
+- Opening the latest raw snapshot.
+- Starting camera calibration.
+- Confirming camera/video setup state.
 
-- Dashboard live video is stopped while live video is popped out.
-- Dashboard live video is stopped when timelapse playback controls the Video / Camera card.
-- Enable/Disable Video no longer restarts runtime services such as the watched-folder watcher or Ray5 WebSocket/status monitor.
-- Camera stream clients are logged with active client counts to help diagnose stale streams.
-- Deleted timelapse playback is cleared if the loaded timelapse file is removed.
+Depending on your configuration, the card may show:
 
-If camera capture or timelapse frames fail during unstable Wi-Fi or heavy camera use, try disabling Dashboard live video during the job so timelapse capture has less camera-stream contention.
+```text
+No stream configured
+Video disabled
+Camera unavailable
+Live video
+Snapshot preview
+Timelapse playback
+```
 
-## Live Video Feed
+---
 
-When live video is enabled and configured correctly, the Video / Camera card shows the Ray5 Pilot camera stream.
+## Camera Setup Requirements
 
-Ray5 Pilot uses its own camera stream/proxy behavior so the Dashboard does not need to expose direct RTSP credentials in the browser.
+A camera is optional.
 
-The live video source is configured in:
+If you do not use a camera, it is normal for the card to show a placeholder or no-stream message.
+
+To use camera features, configure the camera in:
 
 ```text
 Settings → Camera
 ```
 
-Common camera source examples:
+Important settings include:
+
+| Setting | Purpose |
+|---|---|
+| Camera enabled | Enables camera-related features |
+| Stream URL | Main video/live stream URL |
+| Snapshot URL | Optional still-image URL |
+| Capture method | How Ray5 Pilot captures frames |
+| Proxy enabled | Whether Ray5 Pilot proxies the camera stream |
+| Mask credentials | Hides camera credentials in displayed text |
+| Save history | Saves snapshot history instead of only latest images |
+| Output directory | Where camera captures are stored |
+
+---
+
+## Supported Camera URL Types
+
+Common camera stream types include:
 
 ```text
-RTSP camera URL
-HTTP snapshot URL
-MJPEG stream URL
+rtsp://USERNAME:PASSWORD@CAMERA_IP:554/stream
+http://CAMERA_IP/video
+http://CAMERA_IP/mjpeg
 ```
 
-The exact behavior depends on the configured camera type and URL.
+The exact URL depends on your camera model.
+
+Use placeholders in public documentation. Do not commit real usernames, passwords, IPs, or camera URLs.
 
 ---
 
-## Enable / Disable Video
+## Enable Video
 
-The Dashboard includes an Enable/Disable Video control near the Video / Camera card.
+The **Enable Video** control turns live video display on or off.
 
-### Enable Video
+When video is enabled:
 
-Use **Enable Video** to start or restore the Dashboard live camera view.
+- Ray5 Pilot attempts to show the configured stream.
+- The camera card should show live video if the stream is reachable.
+- The camera health/system-check state may update after a real backend-confirmed camera operation.
 
-Use this when:
+When video is disabled:
 
-- The placeholder is showing.
-- You finished timelapse playback and want live video again.
-- You closed a pop-out and want the Dashboard feed restored.
-- You changed camera settings and want to reload the feed.
-
-### Disable Video
-
-Use **Disable Video** to stop the Dashboard live preview and show the placeholder.
-
-Use this when:
-
-- You do not need live video.
-- You want to reduce browser/network load.
-- You are using timelapse playback.
-- You are troubleshooting the stream.
-
-Disabling the Dashboard video preview does not delete snapshots or timelapse files.
+- Ray5 Pilot should stop showing the live feed.
+- The card may show a placeholder or disabled message.
+- Disabling video should not restart unrelated watcher/WebSocket/runtime services.
 
 ---
 
-## Disabled-Video Placeholder
+## Open Video
 
-When Dashboard video is disabled, not configured, or intentionally hidden, the card shows the normal placeholder image.
+The **Open Video** button opens the live camera/video view in a separate browser window.
 
-The placeholder helps show that the video area is intentionally not displaying live camera video.
-
-Common placeholder states:
+This was previously labeled:
 
 ```text
-Video disabled
-No camera configured
-Live video popped out
-Stream unavailable
+Pop Out Video
 ```
 
----
-## Pop Out Video
-
-Ray5 Pilot includes a **Pop Out Video** option for the live camera feed.
-
-This opens the live video feed in a separate browser window.
-
-Use Pop Out Video when:
-
-- You want a larger camera view.
-- You want to move the live video to another monitor.
-- You want to keep the Dashboard controls visible while watching the camera elsewhere.
-- You want a resizable live camera window.
-
----
-
-## Pop Out Video Behavior
-
-Expected behavior:
-
-1. Click **Pop Out Video** on the Dashboard.
-2. A separate live video window opens.
-3. The Dashboard Video / Camera card switches to the normal placeholder.
-4. The pop-out window continues showing the live feed.
-5. The main Dashboard remains usable.
-6. When the pop-out window is closed, the Dashboard live video is restored if live video was previously active.
-
-This avoids showing two live feeds at the same time.
-
----
-
-## Pop Out Video Window
-
-The pop-out window is a separate page.
-
-Expected title:
+The new label is:
 
 ```text
-Ray5 Pilot Live Video
+Open Video
 ```
 
-Typical controls:
+### What It Does
+
+Open Video is useful when you want:
+
+- A larger live view.
+- A separate camera window while using other Dashboard controls.
+- A second monitor or side-by-side view.
+
+### Popup Blocked Message
+
+If the browser blocks the separate window, Ray5 Pilot may show:
 
 ```text
-Refresh Stream
-Close
+Popup blocked. Allow popups to use Open Video.
 ```
 
-### Refresh Stream
+Allow popups for the Ray5 Pilot local page if you want to use this feature.
 
-Reloads the live camera stream in the pop-out window.
+### Behavior Notes
 
-Use this if:
+Open Video should not change the machine state.
 
-- The stream freezes.
-- The camera reconnects.
-- You changed camera/network settings.
-- The feed did not load correctly.
-
-### Close
-
-Closes only the pop-out window.
-
-After closing, the Dashboard Video / Camera card should restore live video if it was live before the pop-out was opened.
+It should not start a job, jog the laser, unlock the controller, or change camera settings. It only opens the video view.
 
 ---
 
-## Pop-Out and Timelapse Playback
+## Take Snapshot
 
-The live video pop-out and Dashboard timelapse playback are separate.
+The **Take Snapshot** button captures a still image from the configured camera.
 
-If the Dashboard Video / Camera card is playing a timelapse, opening the live video pop-out should not break timelapse playback.
-
-Expected behavior:
+Depending on configuration, Ray5 Pilot may create:
 
 ```text
-Dashboard card = timelapse playback
-Pop-out window = live camera feed
-```
-
-When the pop-out closes, Ray5 Pilot should not overwrite an active timelapse playback with live video.
-
----
-
-## Timelapse Playback in the Video / Camera Card
-
-Saved timelapse videos are selected from the **Timelapse** card.
-
-When you click Play on a saved timelapse:
-
-1. Ray5 Pilot disables/pauses the Dashboard live camera view.
-2. The selected timelapse plays in the Video / Camera card.
-3. The Timelapse card remains available for selection/delete/refresh.
-4. Live video does not automatically resume while the timelapse is playing.
-
----
-
-## Completed Timelapse Playback Behavior
-
-When a timelapse reaches the end, Ray5 Pilot keeps the video visible in the Video / Camera card.
-
-It does not automatically fall back to the placeholder after normal playback end.
-
-The completed timelapse remains visible until:
-
-- live video is re-enabled
-- another timelapse is selected/played
-- another explicit video/camera action replaces it
-
-This makes it easier to review the final frame or replay/inspect the completed timelapse without losing it immediately.
-
----
-
-## Playing Another Timelapse
-
-If another timelapse is selected and played:
-
-```text
-Current timelapse playback → replaced by selected timelapse
-```
-
-The Video / Camera card should update to the newly selected file.
-
----
-
-## Returning From Timelapse to Live Video
-
-To return from timelapse playback to live video:
-
-1. Click **Enable Video**.
-2. The timelapse player is removed/replaced.
-3. The live camera feed returns if configured and reachable.
-
-If the camera is disabled or unavailable, the placeholder may remain.
-
----
-
-## Snapshots
-
-Depending on the current Ray5 Pilot layout, snapshot controls may be available near the Video / Camera card or in related camera/overlay controls.
-
-Snapshots are used for:
-
-- camera overlay setup
-- material alignment
-- snapshot history
-- checking camera framing
-- timelapse frame capture support
-
-Common output files:
-
-```text
-latest_raw.jpg
 latest.jpg
+latest_raw.jpg
 ```
 
-### latest_raw.jpg
+Typical behavior:
 
-The raw camera snapshot.
+| File | Meaning |
+|---|---|
+| latest_raw.jpg | Raw camera frame before processing |
+| latest.jpg | Processed/corrected image after configured camera processing |
 
-### latest.jpg
-
-The processed overlay image after camera correction/postprocess.
-
-For overlay workflows, `latest.jpg` is usually the file used as the laser software reference image.
+If snapshot history saving is enabled, Ray5 Pilot may also save timestamped snapshot files.
 
 ---
 
-## Camera Overlay Relationship
+## Open Latest
 
-The Video / Camera card shows the camera feed, but camera overlay setup is handled through the camera overlay/calibration workflow.
+**Open Latest** opens the most recent processed snapshot.
 
-Related guide:
+This is usually:
 
 ```text
-Camera Overlay Configuration and Setup Guide
+camera_captures/latest.jpg
 ```
 
-The overlay workflow can include:
+If no processed snapshot exists, Ray5 Pilot should show a clean message instead of failing silently.
 
-- taking snapshots
-- calibrating four points
-- deskewing/correcting the image
-- adjusting source X/Y offsets
-- adjusting scale
-- using the processed image in laser software
+Example:
+
+```text
+No latest snapshot is available yet.
+```
 
 ---
 
-## Settings That Affect the Video / Camera Card
+## Open Raw
 
-Relevant settings are found in:
+**Open Raw** opens the most recent raw snapshot.
+
+This is usually:
+
+```text
+camera_captures/latest_raw.jpg
+```
+
+If no raw snapshot exists, Ray5 Pilot should show a clean message instead of failing silently.
+
+Example:
+
+```text
+No raw snapshot is available yet.
+```
+
+---
+
+## Camera Calibration
+
+The camera calibration workflow is used to align camera image coordinates with the real laser bed.
+
+Typical route:
+
+```text
+/camera/calibration
+```
+
+Expected template:
+
+```text
+web/templates/camera_calibration.html
+```
+
+Calibration is useful for:
+
+- Overlay alignment.
+- Bed preview accuracy.
+- Corrected/deskewed camera snapshots.
+- Better visual placement reference.
+
+### Calibration Notes
+
+- Use a clear, flat reference pattern.
+- Make sure the camera is fixed and does not move after calibration.
+- Recalibrate if the camera moves, focus changes significantly, or the bed view changes.
+- Confirm the calibrated image matches the actual bed before relying on overlay alignment.
+
+---
+
+# Camera Processing
+
+Ray5 Pilot can process camera frames before showing/saving them.
+
+Settings may include:
+
+- Deskew correction.
+- Source points.
+- Output size.
+- Scale.
+- Center crop margin.
+- Rotation.
+- Final size.
+- DPI.
+- Overlay guides.
+- Overlay alignment offsets.
+
+These are configured in:
 
 ```text
 Settings → Camera
 Settings → Camera Processing / Deskew
-Settings → Camera Overlay Alignment
-Settings → Web UI
 ```
 
-Common Camera settings:
+---
+
+## Raw vs Processed Frames
+
+### Raw Frame
+
+The raw frame is the uncorrected camera capture.
+
+Use it to troubleshoot:
+
+- Stream quality.
+- Camera focus.
+- Camera exposure.
+- Whether the camera feed works at all.
+
+### Processed Frame
+
+The processed frame may include:
+
+- Deskew.
+- Rotation.
+- Scaling.
+- Cropping.
+- Overlay guide processing.
+
+Use it to troubleshoot:
+
+- Calibration accuracy.
+- Overlay alignment.
+- Bed reference accuracy.
+
+---
+
+# Timelapse and Camera
+
+Ray5 Pilot timelapse can use camera frames.
+
+Timelapse settings are separate from normal live video, but both can depend on the camera pipeline.
+
+Timelapse may use:
 
 ```text
-Camera enabled
-Stream URL
-Snapshot URL
-Camera timeout
-Snapshot history
-Snapshot filename prefix
+frame_source: raw
+frame_source: processed
 ```
 
-Common processing settings:
+The Status card can now show Timelapse state:
 
 ```text
-Postprocess enabled
-Deskew enabled
-Rotation
-Scale
-Output width
-Output height
-Source X offset
-Source Y offset
-Fine rotation
-Overlay guides
+Disabled
+Idle
+Armed
+Running
+Paused
+Saving
+Error
+—
 ```
 
----
-
-## Recommended First Camera Test
-
-1. Open Settings.
-2. Configure the camera URL.
-3. Save settings.
-4. Restart Ray5 Pilot if needed.
-5. Open the Dashboard.
-6. Click **Enable Video**.
-7. Confirm the Video / Camera card shows live video.
-8. Click **Pop Out Video**.
-9. Confirm the pop-out window opens and shows live video.
-10. Close the pop-out.
-11. Confirm the Dashboard video returns.
+The Timelapse card manages timelapse files and playback.
 
 ---
 
-## Troubleshooting
+## Timelapse Playback in Video Area
 
-### Live Video Does Not Show
+Ray5 Pilot can use the main Video / Camera area for timelapse playback.
 
-Check:
+When playing a timelapse:
 
-- Camera is enabled in Settings.
-- Camera URL is correct.
-- Camera is powered on.
-- Camera is on the same network.
-- Username/password are correct if required.
-- RTSP/HTTP stream works outside Ray5 Pilot.
-- Ray5 Pilot was restarted after major camera setting changes.
+- Live camera video may be disabled.
+- The video frame may show the selected timelapse video.
+- Live video remains disabled until manually re-enabled.
+- When playback ends or errors, the video frame should return to a placeholder state.
 
-Try:
+This behavior prevents live video and timelapse playback from competing for the same visual area.
+
+---
+
+# System Check and Camera Health
+
+The Status card System Check includes camera-related health items.
+
+Common camera checks:
+
+| Check | Meaning |
+|---|---|
+| Camera URL configured | A stream/snapshot URL is configured |
+| Camera test passed | Ray5 Pilot recently confirmed a real camera operation |
+
+Camera should only be marked working after backend-confirmed operations such as:
+
+- successful camera test
+- successful snapshot
+- successful live stream frame read
+- successful timelapse frame capture
+
+The browser loading a placeholder image should not count as a working camera.
+
+---
+
+# Common Video / Camera Problems
+
+## No Stream Configured
+
+Meaning:
 
 ```text
-Disable Video
-Enable Video
-Refresh browser
-Restart Ray5 Pilot
+Ray5 Pilot does not have a camera stream URL configured.
 ```
 
----
+Fix:
 
-### Placeholder Shows Instead of Video
+```text
+Settings → Camera → Stream URL
+```
 
-This may be normal if:
-
-- video is disabled
-- live video is popped out
-- camera is not configured
-- camera stream failed
-- timelapse playback ended and live video has not been re-enabled
-- Ray5 Pilot intentionally switched to placeholder
-
-Check the message near the Video / Camera card if present.
+Add the correct stream URL for your camera.
 
 ---
 
-### Pop Out Video Does Not Open
+## Video Disabled
+
+Meaning:
+
+```text
+Live video is disabled in Ray5 Pilot.
+```
+
+Fix:
+
+- Click **Enable Video** if available.
+- Check camera settings.
+- Confirm camera is enabled.
+
+---
+
+## Open Video Does Nothing
 
 Possible causes:
 
-- Browser blocked pop-ups.
-- Pop-out was opened behind the main window.
-- Existing pop-out window is already open.
-- Browser security setting blocked it.
+- Browser blocked the popup.
+- Camera/video is disabled.
+- No stream URL is configured.
+- Browser security settings blocked the new window.
+- The pop-out route opened but the stream failed.
 
-Try:
+Fix:
 
-1. Allow pop-ups for `127.0.0.1`.
-2. Click Pop Out Video again.
-3. Check the taskbar for the pop-out window.
-4. Refresh the Dashboard.
-
----
-
-### Pop-Out Opens But Shows No Video
-
-Check:
-
-- Dashboard live video works.
-- Camera settings are correct.
-- Camera is reachable.
-- Click **Refresh Stream** in the pop-out.
-- Close and reopen the pop-out.
+- Allow popups for Ray5 Pilot.
+- Confirm the camera stream works in the main card.
+- Confirm the stream URL is correct.
+- Check the Live Console for camera errors.
 
 ---
 
-### Dashboard Video Does Not Return After Closing Pop-Out
+## Popup Blocked
 
-Try:
-
-1. Click **Enable Video**.
-2. Refresh the Dashboard.
-3. Open and close the pop-out again.
-4. Restart Ray5 Pilot if the state appears stuck.
-
-The expected behavior is that Dashboard video returns after the pop-out closes if live video was active before popping out.
-
----
-
-### Timelapse Replaces Camera Feed
-
-This is expected when you play a saved timelapse.
-
-To return to live camera:
+If you see:
 
 ```text
-Click Enable Video
+Popup blocked. Allow popups to use Open Video.
 ```
 
----
+allow popups for your Ray5 Pilot page.
 
-### Timelapse Disappears After Playback
-
-Current expected behavior is that completed timelapse playback remains visible after playback ends.
-
-If it falls back to the placeholder immediately, refresh Ray5 Pilot and confirm you are running a version that includes completed timelapse playback preservation.
+Most browsers show a popup-block icon near the address bar.
 
 ---
 
-### Stream Freezes
+## Snapshot Fails
 
-Try:
+Possible causes:
 
-- Refresh Stream in pop-out.
-- Disable/Enable Video on Dashboard.
+- Camera URL is wrong.
+- Camera is offline.
+- RTSP stream requires credentials.
+- Capture method is not compatible.
+- ffmpeg is missing or not available.
+- Camera is already in use.
+- Network issue.
+
+Fix:
+
+- Test the camera URL directly.
+- Check credentials.
+- Try a different capture method.
+- Confirm ffmpeg is installed if required.
+- Check the Live Console.
+
+---
+
+## Open Latest / Open Raw Says Nothing Is Available
+
+Meaning:
+
+```text
+No snapshot has been captured yet.
+```
+
+Fix:
+
+- Click **Take Snapshot**.
+- Confirm the snapshot succeeds.
+- Try Open Latest or Open Raw again.
+
+---
+
+## Processed Snapshot Looks Wrong
+
+Possible causes:
+
+- Deskew source points are wrong.
+- Rotation setting is wrong.
+- Scale or crop settings are wrong.
+- Overlay alignment offsets are wrong.
+- Camera moved after calibration.
+
+Fix:
+
+- Open Raw to confirm the original frame.
+- Revisit camera calibration.
+- Check deskew/output size settings.
+- Reset processing temporarily to compare raw vs processed.
+
+---
+
+## Camera View Is Delayed or Frozen
+
+Possible causes:
+
+- Camera stream latency.
+- Weak Wi-Fi.
+- RTSP buffering.
+- Camera overload.
+- Browser issue.
+- Network congestion.
+- Ray5 Pilot temporarily busy with upload/write operations.
+
+Fix:
+
 - Refresh the browser.
-- Restart Ray5 Pilot.
-- Check camera network connection.
-- Lower camera stream resolution/bitrate if possible.
-- Use a more stable camera URL.
+- Disable and re-enable video.
+- Try Open Video.
+- Confirm the camera stream in another player.
+- Reduce camera resolution/bitrate if possible.
+- Use wired network where possible.
+- Avoid running multiple viewers against a weak camera.
 
 ---
 
-## Best Practices
+## Status Shows Uploading / Busy While Video Is Open
 
-- Use Pop Out Video when you want a larger live view.
-- Keep the Dashboard open for controls while using the pop-out window.
-- Do not rely on the camera feed alone for safety.
-- Use Enable Video to return from timelapse playback to live camera.
-- Use Refresh Stream if the pop-out feed freezes.
-- Keep camera credentials private.
-- Use Ray5 Pilot's proxy/stream routes instead of exposing direct camera URLs in docs/screenshots.
-- Test camera behavior before running real jobs.
+This is expected during large Upload, Upload+Run, or SD Upload operations.
+
+It means Ray5 Pilot is handling an expected Ray5 SD write/upload busy period.
+
+It does not necessarily mean the camera failed.
+
+If video pauses during a large upload, wait until upload/write finishes and the Ray5 returns to normal status.
 
 ---
 
-## Summary
+# Recommended Camera Setup Steps
 
-The Video / Camera card can show:
+1. Mount the camera so it cannot move.
+2. Confirm the camera stream works outside Ray5 Pilot.
+3. Enter the camera stream URL in Settings.
+4. Enable video.
+5. Test camera.
+6. Take a raw snapshot.
+7. Take a processed snapshot.
+8. Calibrate overlay if using bed alignment.
+9. Confirm Open Video works.
+10. Confirm snapshots and timelapse work if needed.
+
+---
+
+# Good Working State
+
+A healthy camera/video setup should have:
 
 ```text
-Live camera feed
-Disabled-video placeholder
-Live-video popped-out placeholder
-Timelapse playback
-Completed timelapse final frame
+Camera URL configured: Yes
+Camera test passed: Yes
+Video card showing live video or a valid snapshot
+Open Video opens the separate view
+Take Snapshot succeeds
+Open Latest works after a snapshot
+Open Raw works after a snapshot
 ```
 
-The **Pop Out Video** feature opens the live camera feed in a separate resizable window while the Dashboard stays usable.
+If using timelapse:
 
-The Dashboard card shows the placeholder while the live feed is popped out, then restores live video when the pop-out closes.
+```text
+Timelapse: Idle when ready
+Timelapse: Armed after job start request
+Timelapse: Running during capture
+Timelapse: Saving while stopping/building
+```
+
+---
+
+# Summary
+
+Use the Video / Camera card to view the laser bed, capture snapshots, open a larger video window, and support camera calibration/timelapse workflows.
+
+Key v1.1.6 wording:
+
+```text
+Open Video
+```
+
+replaces the older:
+
+```text
+Pop Out Video
+```
+
+The function is the same, but the new label is clearer.
+
+If video, snapshot, or Open Video behavior is not working, check:
+
+- camera URL
+- camera enabled setting
+- stream credentials
+- browser popup permissions
+- capture method
+- network quality
+- Live Console logs
+- System Check camera status
