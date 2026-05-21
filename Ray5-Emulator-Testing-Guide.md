@@ -4,6 +4,8 @@ The Ray5 emulator is a local test target for Ray5 Pilot and bridge development.
 
 It emulates the Ray5 ESP32 / GRBL-style network behavior so you can test without powering on the real laser.
 
+Ray5 Emulator is here: https://github.com/P0k3sm0t/ray5-emulator
+
 ---
 
 ## Emulator Ports
