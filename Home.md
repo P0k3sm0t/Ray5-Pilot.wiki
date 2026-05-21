@@ -21,7 +21,7 @@ This wiki is organized by task. Start with setup, then use the feature guides fo
 
 ## Settings and Controller Pages
 
-- [GRBL Settings Guide](Machine-Settings-Usage-Guide)
+- [GRBL Settings Guide](GRBL-Settings-Guide)
 - [ESP32 / ESP3D Guide](ESP32-ESP3D-Guide)
 
 ## Jobs and File Workflows
@@ -41,7 +41,6 @@ This wiki is organized by task. Start with setup, then use the feature guides fo
 
 - [Update Guide](Update-Guide)
 - [Launcher Options Guide](Launcher-Options-Guide)
-- [Release Packaging Guide](Release-Packaging-Guide)
 - [Ray5 Emulator Testing Guide](Ray5-Emulator-Testing-Guide)
 
 ---
