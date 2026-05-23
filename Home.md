@@ -1,52 +1,45 @@
 # Ray5 Pilot Wiki
 
-Welcome to the Ray5 Pilot Wiki.
+Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It connects to the Ray5 ESP3D-style HTTP/WebSocket interface and gives you a dashboard for status, camera overlay, SD files, imports, timelapse, manual controls, live console commands, GRBL settings, ESP32 tools, and updates.
 
-Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It uses the Ray5 ESP32 / ESP3D-style HTTP and WebSocket interface to provide dashboard controls, status monitoring, SD card workflows, GRBL settings, ESP32 EEPROM tools, camera overlay tools, timelapse support, and update helpers.
+Ray5 Pilot is not a design program. Make your laser file in LightBurn, LaserGRBL, or another GRBL-compatible laser tool, then use Ray5 Pilot to upload, frame, run, monitor, and manage the job.
 
-This wiki is organized by task. Start with setup, then use the feature guides for the parts of Ray5 Pilot you want to use.
+## Start here
 
----
+1. Read **Getting Started**.
+2. Read **Launcher Options** so you know how to start the app.
+3. Open **Settings** and configure your Ray5 IP, camera, workspace limits, and safety options.
+4. Use **Dashboard** and **Status Card** to confirm the Ray5 is connected before running anything.
+5. Use **Jobs and SD Card Files** for file handling.
+6. Use **GRBL** only when you need to read or change controller `$` settings.
 
-## Main Guides
+## Main pages
 
-- [Setup and Usage Guide](Setup-and-Usage-Guide)
-- [Dashboard and Status Guide](Status-Card-Guide)
-- [Settings Page Guide](Settings-Page-Guide)
-- [Manual Controls Guide](Manual-Controls-Guide)
-- [Live Console Guide](Live-Console-Guide)
-- [Safety and Test Fire Guide](Safety-and-Test-Fire-Guide)
-- [Troubleshooting](Troubleshoot)
+- [Getting Started](Getting-Started)
+- [Launcher Options](Launcher-Options)
+- [Dashboard](Dashboard)
+- [Status Card](Status-Card)
+- [Settings](Settings)
+- [Manual Controls](Manual-Controls)
+- [Jobs and Uploads](Jobs-and-Uploads)
+- [SD Card Files](SD-Card-Files)
+- [Video and Camera](Video-and-Camera)
+- [Camera Overlay Calibration](Camera-Overlay-Calibration)
+- [Timelapse](Timelapse)
+- [Live Console](Live-Console)
+- [GRBL](GRBL)
+- [ESP32 and ESP3D](ESP32-and-ESP3D)
+- [Updates](Updates)
 - [FAQ](FAQ)
+- [Troubleshooting](Troubleshooting)
+- [Testing with the Ray5 Emulator](Testing-with-the-Ray5-Emulator)
 
-## Settings and Controller Pages
+## Safety first
 
-- [GRBL Settings Guide](GRBL-Settings-Guide)
-- [ESP32 / ESP3D Guide](ESP32-ESP3D-Guide)
+Ray5 Pilot controls real laser hardware. Always supervise the machine, wear proper eye protection, use ventilation, use air assist when needed, and keep fire safety nearby. Do not expose Ray5 Pilot to the internet. The normal local address is:
 
-## Jobs and File Workflows
+```text
+http://127.0.0.1:5050
+```
 
-- [Imported Jobs and Watched Folder Guide](Imported-Jobs-and-Watched-Folder-Guide)
-- [SD Card Files Guide](SD-Card-Files-Guide)
-- [Upload and Filename Compatibility Guide](Upload-and-Filename-Compatibility-Guide)
-- [Using Ray5 Pilot With Different Laser Software Workflows](Using-Ray5-Pilot-With-Different-Laser-Software-Workflows)
-
-## Camera and Timelapse
-
-- [Video / Camera Card Guide](Video---Camera-Card-Guide)
-- [Camera Overlay Configuration and Setup Guide](Camera-overlay-configuration-and-setup-guide)
-- [Timelapse Card Guide](Timelapse-Card-Guide)
-
-## Updates, Launchers, and Testing
-
-- [Update Guide](Update-Guide)
-- [Launcher Options Guide](Launcher-Options-Guide)
-- [Ray5 Emulator Testing Guide](Ray5-Emulator-Testing-Guide)
-
----
-
-## Important Safety Reminder
-
-Ray5 Pilot controls a laser engraver. Always keep the machine supervised, keep the work area safe, and verify the Ray5 state before sending motion, firing the laser, uploading jobs, or changing controller settings.
-
-Do not use Ray5 Pilot as a substitute for normal laser safety procedures.
+Only bind to a LAN address if you understand the risk. Ray5 Pilot is intended as a local single-user tool.

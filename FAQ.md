@@ -1,91 +1,91 @@
-# Ray5 Pilot FAQ
+# FAQ
 
 ## What is Ray5 Pilot?
 
-Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It provides dashboard controls, SD workflows, status monitoring, GRBL settings, ESP32 tools, camera overlay features, timelapse support, and update helpers.
+Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It provides Dashboard controls, camera overlay tools, timelapse, SD file management, imported jobs, GRBL settings, ESP32 tools, updates, and troubleshooting helpers.
 
----
+## Is Ray5 Pilot a design program?
 
-## Does Ray5 Pilot replace LightBurn?
+No. Use LightBurn, LaserGRBL, or another laser design program to create the file. Use Ray5 Pilot to upload, frame, run, monitor, and manage it.
 
-No. Ray5 Pilot is not a design program. It is a controller/workflow helper for the Ray5.
+## What is the difference between Settings and GRBL?
 
-You can still design in LightBurn or other laser software, then use Ray5 Pilot for import, upload, SD file, camera, and controller workflows.
+**Settings** changes Ray5 Pilot's local `config.json`.
 
----
+**GRBL** reads and changes controller `$` firmware settings on the Ray5.
 
-## What is the GRBL page?
+## Why is there no Machine Settings page?
 
-The GRBL page reads and edits Ray5/GRBL `$` settings.
+The old Machine Settings wording has been replaced with **GRBL**. The internal route may still use older names for compatibility, but the wiki and navigation should describe it as GRBL.
 
-It was previously called Firmware Settings.
+## Why does the app say Offline?
 
----
+Most common causes:
 
-## What is the ESP32 page?
+- Wrong Ray5 IP in Settings.
+- Ray5 is off or not on Wi-Fi.
+- Computer and Ray5 are on different networks.
+- Ray5 ESP3D page is busy or not responding.
+- WebSocket settings are wrong.
 
-The ESP32 page reads Ray5 ESP3D information and EEPROM settings.
+## What WebSocket settings should I try?
 
-It can show ESP3D info, WebSocket status, EEPROM settings, and command tools. It can also save EEPROM settings with automatic backups.
-
----
-
-## Where are backups stored?
-
-Backups are organized under:
+Known Ray5 live status values are normally:
 
 ```text
-backups/esp32/
-backups/grbl/
-backups/updates/
+Port: 8849
+Path: /
+Subprotocol: arduino
 ```
 
-Manual download backups go to your browser's download folder.
+## What is communication-loss safety lockout?
 
----
+It is a conservative safety state. If Ray5 Pilot loses communication while a job may still be active, it blocks some automatic actions until you physically verify the machine is safe and clear the lockout.
 
-## Does Ray5 Pilot back up before saving settings?
+## Why did SD auto-refresh pause?
 
-Yes. GRBL and ESP32 saves create automatic local backups before writing settings.
+SD refresh pauses during active/busy states, uploads, running jobs, holds, jogs, door state, or communication-loss safety lockout. This protects the Ray5 from extra SD API requests while busy.
 
-If the automatic backup fails, the save is aborted.
+## Why does Pause or Resume not show a normal `ok`?
 
----
+Pause and Resume use GRBL real-time commands. These may not return normal `ok` text even when the controller obeys them.
 
-## What is a safe ESP32 test setting?
+## What does Test Fire do?
 
-Use:
+Test Fire sends a low-power/timed laser command, waits for the configured duration, then sends laser off. It still emits laser light and must be treated as dangerous.
+
+## Why is my camera unavailable?
+
+Check the camera URL in Settings, then use Test Camera. Also confirm the camera stream opens outside Ray5 Pilot.
+
+## What is Open Latest vs Open Raw?
+
+**Open Latest** opens the processed overlay snapshot.
+
+**Open Raw** opens the unprocessed camera frame.
+
+## Why is my overlay not lining up?
+
+Recalibrate the camera overlay first. If shape/scale are correct but the burn is slightly shifted, use Camera Overlay Alignment in Settings.
+
+## Why did timelapse wait after the job ended?
+
+The final frame delay captures one last frame after the laser head parks. Set it to 0 if you do not want the delay.
+
+## Why was my G-code rejected?
+
+Ray5 Pilot may detect signs of 3D-printer slicer G-code, such as hotend/bed temperature commands or extrusion moves. Export GRBL laser G-code instead.
+
+## Should I run jobs live or from SD?
+
+For most jobs, use SD upload/start. SD running is usually smoother and avoids network streaming jitter.
+
+## Can I use the emulator?
+
+Yes, for testing without hardware. The Ray5 Emulator is on GitHub here:
 
 ```text
-SD/history
+https://github.com/P0k3sm0t/ray5-emulator
 ```
 
-It is safer than Wi-Fi, IP, password, port, or radio settings.
-
----
-
-## Can I use Ray5 Pilot without the real laser on?
-
-You can use the Ray5 emulator for many tests.
-
-Set Ray5 Pilot to:
-
-```text
-Host: 127.0.0.1
-HTTP: 8848
-WebSocket: 8849
-```
-
----
-
-## Why does the update package include a SHA256 file?
-
-The SHA256 file lets Ray5 Pilot and users verify that the downloaded ZIP matches the published release asset.
-
----
-
-## Should I upload config.json to GitHub?
-
-No. `config.json` is local/private. It can contain IPs, paths, and preferences.
-
-Use `config.example.json` for shareable defaults.
+Do not treat emulator success as a final safety test. Always verify on real hardware before release.
