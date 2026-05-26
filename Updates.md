@@ -32,9 +32,23 @@ Branch archives such as `main.zip` are not installed by the in-app updater.
 4. Reopen Settings and verify the version.
 5. Check Dashboard status before running jobs.
 
+On Linux/macOS, start Ray5 Pilot after an update with:
+
+```bash
+./start-ray5-pilot.sh
+```
+
+If the shell script is not executable after extracting a release ZIP, run:
+
+```bash
+chmod +x start-ray5-pilot.sh
+```
+
 ## Download Latest Source
 
 The source download link is useful for manual inspection or development. It is not the same as an approved in-app release install.
+
+For manual installs, use the release ZIP when available. The release ZIP is built to include the files needed for Windows and Linux/macOS startup, including `platform_utils.py` and `start-ray5-pilot.sh`.
 
 ## Troubleshooting
 

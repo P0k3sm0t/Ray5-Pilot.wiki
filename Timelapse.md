@@ -39,6 +39,12 @@ Normal state behavior:
 - **Processed overlay** is best when you want the timelapse to match the calibrated bed view.
 - **Raw camera frame** is best when you want the full camera view.
 
+## Camera capture behavior
+
+When the live preview is active, timelapse capture can use the latest live preview frame first. This reduces extra camera/RTSP connections during a job. If no fresh live frame is available, Ray5 Pilot falls back to the configured camera capture method.
+
+Processed timelapse frames use the same overlay processing path used by normal processed snapshots. Raw timelapse frames preserve the camera frame without overlay correction.
+
 ## Recoverable sessions
 
 If Ray5 Pilot exits or the video build fails, captured frames may remain as a recoverable session. Use Recover to build the MP4 from those frames.

@@ -6,8 +6,10 @@ Use this page for first-time setup and the correct order to configure Ray5 Pilot
 
 - A Longer Ray5 connected to your network.
 - The Ray5 IP address.
-- Ray5 Pilot v1.2.1 extracted to a folder.
-- Python and the required packages, unless you are using a packaged launcher that already handles startup.
+- Ray5 Pilot extracted to a folder.
+- Windows, Linux, or macOS.
+- Python and the required packages, unless you are using a packaged launcher/script that handles startup.
+- On Debian/Ubuntu-based Linux systems, `python3-venv` may be needed before the Linux launcher can create `.venv`.
 - Optional: a camera stream URL for overlay and timelapse.
 
 ## First start
@@ -19,6 +21,14 @@ http://127.0.0.1:5050
 ```
 
 The top navigation has:
+
+If this is a fresh install, use the launcher that matches your operating system:
+
+- Windows: `Start_Ray5_Pilot.bat`, `Ray5 Pilot.exe`, or `python app.py`.
+- Linux/macOS: `./start-ray5-pilot.sh` or `python3 app.py`.
+
+The web address is the same on all operating systems unless you changed the Web UI port.
+
 
 - **Dashboard** — normal control page.
 - **Settings** — Ray5 Pilot app settings.
@@ -34,8 +44,10 @@ The top navigation has:
 5. Configure camera URL if you use camera overlay or timelapse.
 6. Set SD file options.
 7. Keep test fire disabled until you are ready to test it safely.
-8. Save config.
-9. Return to Dashboard and check the Status card.
+8. Leave WebSocket pings disabled unless troubleshooting network status drops.
+9. Leave Active Job Poll Interval at the default unless you need to tune status traffic during long jobs.
+10. Save config.
+11. Return to Dashboard and check the Status card.
 
 ## Confirm communication
 

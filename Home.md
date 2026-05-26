@@ -4,6 +4,8 @@ Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It conn
 
 Ray5 Pilot is not a design program. Make your laser file in LightBurn, LaserGRBL, or another GRBL-compatible laser tool, then use Ray5 Pilot to upload, frame, run, monitor, and manage the job.
 
+Ray5 Pilot can be run on Windows, Linux, and macOS when Python and the required packages are available. Windows users can use the BAT/EXE launchers or run manually with Python. Linux/macOS users can use `start-ray5-pilot.sh` or run `python3 app.py` manually. See [Launcher Options](Launcher-Options) for the best startup method for your operating system.
+
 ## Start here
 
 1. Read **Getting Started**.

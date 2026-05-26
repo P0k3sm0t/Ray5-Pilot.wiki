@@ -4,20 +4,43 @@ Use this page when something is not working and you need a quick path to the lik
 
 ## App will not start
 
-1. Start with manual Python launch:
+Start with the launcher or manual Python command for your operating system.
+
+Windows manual launch:
 
 ```cmd
 python app.py
 ```
 
-2. Read the console error.
-3. Install requirements if needed:
+Linux/macOS manual launch:
 
-```cmd
-pip install -r requirements.txt
+```bash
+python3 app.py
 ```
 
-4. Check whether another copy is already using the same port.
+Read the console error. Install requirements if needed:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Check whether another copy is already using the same port.
+
+If the Linux/macOS launcher says `Permission denied`, run:
+
+```bash
+chmod +x start-ray5-pilot.sh
+./start-ray5-pilot.sh
+```
+
+If Linux reports that pip or ensurepip is missing inside `.venv`, install venv support, remove the broken `.venv`, and run again:
+
+```bash
+sudo apt update
+sudo apt install python3-venv python3-pip
+rm -rf .venv
+./start-ray5-pilot.sh
+```
 
 ## Dashboard opens but Ray5 is offline
 
@@ -100,6 +123,10 @@ Check:
 - Click Reload Camera.
 - Confirm video is enabled.
 
+If live video works but snapshots fail, confirm the app was fully restarted after updates. Newer camera capture uses the live preview frame first when available, then falls back to the configured camera method.
+
+If ffmpeg errors mention authentication, check the RTSP username/password and special characters. Ray5 Pilot keeps the configured URL unchanged and handles fallback encoding at runtime, but the camera must still accept the credentials.
+
 ## Overlay is wrong
 
 If it is skewed or warped, redo Camera Overlay Calibration.
@@ -117,6 +144,8 @@ Check:
 - Snapshot interval is valid.
 - Disk folder is writable.
 - Recoverable Sessions has frames available.
+
+If the live preview is active, timelapse should be able to use the live frame cache. If timelapse falls back to ffmpeg or OpenCV, check camera URL, RTSP transport, and ffmpeg availability.
 
 ## Safety lockout appears
 

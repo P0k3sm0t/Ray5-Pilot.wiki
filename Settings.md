@@ -22,9 +22,18 @@ Use this for the Ray5 IP/host and connection settings.
 
 Check this card when the Status card says the Ray5 is offline or HTTP is not reachable.
 
+This card also includes WebSocket ping tuning:
+
+- **WebSocket Ping Interval** — automatic WebSocket ping interval in seconds. Use `0` to disable automatic pings.
+- **WebSocket Ping Timeout** — seconds to wait for a WebSocket ping response when pings are enabled.
+
+The default ping interval is `0`, which keeps automatic WebSocket pings disabled. This reduces extra traffic to the Ray5 ESP32 during long jobs.
+
 ### Web UI
 
 Controls the Ray5 Pilot web server host and port.
+
+This card also includes **Active Job Poll Interval**, which controls how often Ray5 Pilot polls status while the machine is running, holding, jogging, or door-active. The default is `4.0` seconds.
 
 Recommended local-only host:
 
@@ -137,7 +146,7 @@ Important options:
 
 ### Status / Live Status
 
-Controls WebSocket live status.
+Controls WebSocket live status and related status behavior.
 
 Known Ray5 live status settings normally include:
 
@@ -148,6 +157,8 @@ Subprotocol: arduino
 ```
 
 Keep debug status logging off unless troubleshooting because it can create noisy logs.
+
+For long-job stability, Ray5 Pilot can reduce background load by slowing active-job polling and disabling automatic WebSocket pings. The main user-facing controls for those values are in the **Web UI** and **Ray5 Network** cards.
 
 ### Live Console
 
