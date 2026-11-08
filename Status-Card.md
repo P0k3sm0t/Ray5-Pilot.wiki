@@ -4,6 +4,8 @@ The Status card is the first thing to read before moving, framing, or running a 
 
 It shows live machine state, position, connection health, laser/pump indicators, system check results, update state, and safety lockout warnings.
 
+The current card is titled **Connection Status**. It sits below Manual Controls in Workspace; additional reported position and system details are expandable and also available in Console & Diagnostics. The top state badge and safety warning remain visible across views.
+
 ## Main fields
 
 | Field | Meaning |
@@ -47,6 +49,10 @@ The Status card may show different sources depending on what is happening.
 - **upload_busy** means Ray5 Pilot knows an upload is in progress and avoids treating short connection stalls as a failure.
 - **offline** means Ray5 Pilot does not have usable live status.
 - **fallback/tracker values** may be shown when live progress is not available but Ray5 Pilot has local run information.
+
+An HTTP success only proves that the Wi-Fi/API side answered. It does not prove a fresh GRBL status was received, nor that a motion command completed. Missing/stale live reports must not be interpreted as a confirmed Idle state. Coordinates and laser/pump indicators are firmware/command reports, not independent physical measurements.
+
+Read polling is coalesced to avoid identical overlapping dashboard status/jobs/console requests, with bounded timeouts and fresh retries after failures. Machine-action requests are not automatically retried. Active-job polling can be slower than idle polling to reduce ESP32 load; configure this under **Settings > Connection > Live machine status**.
 
 ## Safety lockout
 

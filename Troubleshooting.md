@@ -26,6 +26,17 @@ python -m pip install -r requirements.txt
 
 Check whether another copy is already using the same port.
 
+Use the interpreter that runs Pilot. The current Windows EXE calls the BAT to create/activate `.venv` and install requirements. For an older EXE with `No module named 'cv2'`, use the BAT from the complete extracted folder or:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe app.py
+```
+
+Create `.venv` with `python -m venv .venv` first if missing. The EXE does not install Python itself. Installing packages into another global interpreter does not fix this environment.
+
+The launcher's browser URL is fixed at 5050 and can open before Flask is ready. Wait for startup, then reload. If the Web UI port changed, open that port manually. Do not close a working Pilot just to run an isolated test on its port.
+
 If the Linux/macOS launcher says `Permission denied`, run:
 
 ```bash
@@ -113,6 +124,20 @@ Check:
 - Unlock/Clear Alarm if appropriate.
 - Jog step/feed values.
 
+Read the backend error before assuming a JavaScript failure. With laser-off-before-move enabled, a failed `M5` blocks the jog. Invalid/nonfinite numbers and feeds are rejected. Alarm/communication lockout are machine/safety states, not broken button bindings. Unlock only after confirming safe travel.
+
+## Stop reports an error or leaves Alarm
+
+Stop normally sends `M5` then Ctrl-X. Some Ray5 firmware returns HTTP 200 plus bare `Error` for an accepted reset; the current Stop path handles only that narrow quirk. HTTP errors, timeouts, prefixed firmware errors and `M5` failures remain failures. Inspect the physical machine first; soft reset may need Unlock/Home afterward. Stop cancels unsent batch commands, but cannot undo accepted motion or replace a physical emergency stop.
+
+## GRBL read is incomplete
+
+Use **GRBL > Read from Ray5** while idle and inspect Diagnostics. The collector requires a trailing acknowledgement, settled payload, core settings and the last complete same-device key set. It retries once; an incomplete read fails rather than producing a partial successful backup. Do not change firmware values, reset or home merely to repair a read timeout.
+
+## ESP32 `?` says Unknown/offline
+
+An HTTP acknowledgement is not a fresh controller status. The ESP32 Advanced Tools query collects a new live report. Check Device Overview's status age and WebSocket/PAGEID details. Missing/stale data must not show an old Idle state. ESP32 info/EEPROM and GRBL live status are separate reads.
+
 ## Camera does not work
 
 Check:
@@ -126,6 +151,12 @@ Check:
 If live video works but snapshots fail, confirm the app was fully restarted after updates. Newer camera capture uses the live preview frame first when available, then falls back to the configured camera method.
 
 If ffmpeg errors mention authentication, check the RTSP username/password and special characters. Ray5 Pilot keeps the configured URL unchanged and handles fallback encoding at runtime, but the camera must still accept the credentials.
+
+Disable Video stops preview, not snapshots. Without a fresh cached frame, capture needs the configured fallback. ffmpeg must be on PATH for ffmpeg capture; pip requirements do not install that executable. Close unused viewers if the camera has too many connections.
+
+## Snapshots disappeared
+
+Check **Settings > Camera & Alignment > Snapshots & History**. Startup cleanup can remove old/latest JPG/PNG images before optional startup capture. Capture-time pruning protects current outputs, but is separate. `keep_last: 0` means unlimited timestamped history only when history is enabled; it does not disable startup cleanup. Store important images outside the managed folder.
 
 ## Overlay is wrong
 
@@ -144,6 +175,8 @@ Check:
 - Snapshot interval is valid.
 - Disk folder is writable.
 - Recoverable Sessions has frames available.
+
+Manual timelapse start requires fresh online **Run** status and is rejected while Idle. Ensure ffmpeg is available for MP4 creation and wait for background save/build before closing Pilot. Timelapse frames do not overwrite overlay snapshots.
 
 If the live preview is active, timelapse should be able to use the live frame cache. If timelapse falls back to ffmpeg or OpenCV, check camera URL, RTSP transport, and ffmpeg availability.
 
@@ -165,6 +198,8 @@ Ray5 Pilot only installs trusted GitHub Release ZIP assets with checksum verific
 - Download the release manually.
 - Do not install a failed checksum download.
 - Start Ray5 Pilot manually if it did not restart.
+
+First inspect `update_logs/update_status.json` and updater logs. Preflight/download failure attempts to restart the unchanged app; copy/dependency failures attempt file rollback. If rollback is incomplete, inspect backups before launching mixed files. File rollback does not undo pip changes, so dependencies may need repair. See [Updates](Updates) before retrying; do not apply a release over unreleased work without a backup.
 
 ## What to include in a bug report
 

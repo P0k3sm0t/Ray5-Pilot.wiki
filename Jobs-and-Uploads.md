@@ -2,6 +2,8 @@
 
 The Imported Jobs card is for local G-code files that you want Ray5 Pilot to manage before uploading or running.
 
+Find it beneath the camera in Workspace, or in the wider **Jobs & SD Files > Imported Jobs** tab. It is separate from the machine's SD file list. Each row's actions use that imported file, never a hidden SD selection.
+
 ## Supported file types
 
 Typical laser G-code extensions:
@@ -38,9 +40,13 @@ If configured in Settings, Ray5 Pilot can watch a folder and automatically impor
 
 Use this when your design software exports to a fixed folder.
 
+Configure folders under **Settings > Jobs & Files > Imported Jobs**. Pilot waits for file stability, checks supported extensions/safety, then copies into imported storage. The example enables deleting the watched source after a successful import; turn that option off if you want to keep exported originals. Never use the same directory for watched and imported files.
+
+Unchanged retained files avoid repeated hashing, and unchanged parsed bounds use a bounded metadata-invalidated cache. Modified files are rechecked; these performance changes do not bypass safety validation. Oversize files are rejected/skipped before expensive processing according to configured limits.
+
 ## Upload behavior
 
-Settings > Upload controls whether Ray5 Pilot preserves original file bytes or rewrites/sanitizes the file.
+**Settings > Jobs & Files > Upload** controls whether Pilot preserves original bytes or rewrites/sanitizes the file. Upload is not Upload + Run. A successful upload does not imply the machine accepted a start command; Pilot displays upstream errors, including firmware errors returned with HTTP 200.
 
 Recommended default:
 
@@ -54,6 +60,12 @@ Recommended default:
 The scanner checks for common 3D-printer slicer signs, including hotend/bed temperature commands and extrusion moves.
 
 If a file is rejected, confirm you exported laser G-code and not 3D-printer G-code.
+
+The configured prefix scan is bounded; even one compact extrusion move can reject a file, while comments are ignored. A passed/unknown scan is not proof that the complete program is safe. Review the entire job, origin, material, and machine limits before running.
+
+## Frame bounds and limits
+
+Frame uses the imported job's parsed bounds and configured margin/feed, with laser-off commands by default. Modal XY-only moves and inch conversion are supported; coolant `M9` does not disable laser-state tracking. Bounds still are not a full interpreter for macros, subprograms, work-coordinate transforms, or every arc mode. Read any approximate-bounds warning and verify on the machine before burning. Stop interrupts unsent frame lines; firmware-accepted movement cannot be retracted.
 
 ## Troubleshooting
 

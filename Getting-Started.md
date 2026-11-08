@@ -8,7 +8,8 @@ Use this page for first-time setup and the correct order to configure Ray5 Pilot
 - The Ray5 IP address.
 - Ray5 Pilot extracted to a folder.
 - Windows, Linux, or macOS.
-- Python and the required packages, unless you are using a packaged launcher/script that handles startup.
+- Python 3.10 or later on PATH. The Windows EXE is a launcher, not a bundled Python installation.
+- Internet access for the launcher's dependency-install step; requirements are installed into the project-local `.venv`.
 - On Debian/Ubuntu-based Linux systems, `python3-venv` may be needed before the Linux launcher can create `.venv`.
 - Optional: a camera stream URL for overlay and timelapse.
 
@@ -20,15 +21,14 @@ Start Ray5 Pilot using one of the methods in [Launcher Options](Launcher-Options
 http://127.0.0.1:5050
 ```
 
-The top navigation has:
-
 If this is a fresh install, use the launcher that matches your operating system:
 
 - Windows: `Start_Ray5_Pilot.bat`, `Ray5 Pilot.exe`, or `python app.py`.
 - Linux/macOS: `./start-ray5-pilot.sh` or `python3 app.py`.
 
-The web address is the same on all operating systems unless you changed the Web UI port.
+The web address is the same on all operating systems unless you changed the Web UI port. Keep the complete extracted folder together; do not move the EXE out by itself. The launcher creates `config.json` from the example only when missing.
 
+The top navigation has:
 
 - **Dashboard** — normal control page.
 - **Settings** — Ray5 Pilot app settings.
@@ -46,12 +46,12 @@ The web address is the same on all operating systems unless you changed the Web 
 7. Keep test fire disabled until you are ready to test it safely.
 8. Leave WebSocket pings disabled unless troubleshooting network status drops.
 9. Leave Active Job Poll Interval at the default unless you need to tune status traffic during long jobs.
-10. Save config.
+10. Click **Save settings**. Restart Pilot if its Web UI host or port changed, then open the configured address manually if necessary.
 11. Return to Dashboard and check the Status card.
 
 ## Confirm communication
 
-On the Dashboard, the Status card should show useful values for:
+In Workspace, Connection Status is below Manual Controls. Expanded diagnostics show additional reported values. Check:
 
 - State
 - X/Y position
@@ -75,4 +75,6 @@ If those are not working, go to [Troubleshooting](Troubleshooting) before runnin
 
 ## Recommended first test
 
-Use a small low-power test file, not a large engraving. Confirm upload, frame, start, pause, resume, stop, status, camera, and SD refresh behavior before relying on the workflow for real projects.
+Begin with a small laser-off motion/job test, not an engraving. Inspect its G-code: keep `M5`/`S0` and omit laser-on commands. Confirm frame, upload/run, pause/resume, Stop, and safe recovery while physically supervising the machine. A reset may require Unlock/Home afterward. Do not change firmware settings just to test the UI.
+
+For a manual Windows install, create `.venv`, activate it, install `requirements.txt` with that interpreter, then run `python app.py`. See [Launcher Options](Launcher-Options). Do not run two Pilot copies on the same port, and do not copy a personal config into a clean test installation.

@@ -1,6 +1,6 @@
 # SD Card Files
 
-The SD Card Files card lists files stored on the Ray5 SD card and provides actions for starting, framing, downloading, deleting, and refreshing files.
+The SD Card Files card lists files already on the Ray5 SD card. Open **Jobs & SD Files > Ray5 SD Files**, or switch to that tab below the camera in Workspace. It uses a compact table with file metadata and inline actions, not the local Imported Jobs source.
 
 ## How to use
 
@@ -15,10 +15,15 @@ The SD Card Files card lists files stored on the Ray5 SD card and provides actio
 |---|---|
 | Refresh | Reload the SD file list |
 | Start | Start the selected file from the Ray5 SD card |
-| Frame | Frame the selected file using parsed bounds |
 | Download | Download a file from the SD card if enabled |
 | Delete | Delete a file from the SD card if enabled |
 | Preview | Show preview only if supported by the Ray5 API/firmware |
+
+Do not assume every firmware/configuration exposes all optional actions. The normal SD row workflow is **Start/Delete**; use an imported job's Frame action for the documented job-centered framing workflow. File/folder, unsupported, and system entries are not runnable G-code jobs.
+
+**Upload to SD** uploads a chosen file without starting it. **Start** uses the exact machine filename/path and the configured run mode (ESP220 by default), not a watched/imported path. Preserve filename case and refresh after uploads/renames. Firmware busy/open-file errors are displayed instead of being treated as success merely because HTTP returned 200.
+
+Selection and Delete Selected operate on SD storage, not your local exported design. Confirm deletion carefully; it is not a local imported-copy deletion.
 
 ## Auto-refresh behavior
 

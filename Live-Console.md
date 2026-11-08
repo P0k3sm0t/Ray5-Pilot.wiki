@@ -4,9 +4,11 @@ The Live Console shows Ray5 Pilot log output and can optionally send manual comm
 
 Use it carefully. Commands sent here can move the machine, fire the laser, unlock alarms, reset the controller, or start files.
 
+The console appears below Workspace and has a wider **Console & Diagnostics** view. Switching views preserves its history and input. It is separate from the ESP32 page's locked Advanced Tools sender.
+
 ## Enable command sending
 
-Open Settings > Live Console:
+Open **Settings > Safety & Job Control > Live Console**:
 
 - Enable raw console command sender.
 - Keep Confirm dangerous raw commands enabled.
@@ -67,3 +69,7 @@ Ctrl-X / soft reset behavior
 | Pause/Resume does not show `ok` | Real-time commands may not return normal `ok` text |
 | Command rejected | Ray5/ESP3D may not accept that command in current state |
 | Console too noisy | Turn off debug status logging in Settings |
+
+For complete settings or identity dumps, prefer the GRBL page's **Read from Ray5** rather than assuming an early console `ok` means every reply arrived. The page detects incomplete dumps and exposes raw diagnostics.
+
+Pilot now rejects real prefixed firmware errors even when the HTTP status is 200. The bare `Error` reset quirk is recognized only for the Stop/Ctrl-X path, not as a general success rule. Do not repeatedly retry a motion command just because a reply was delayed: it may already have executed.

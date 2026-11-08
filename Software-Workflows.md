@@ -18,6 +18,8 @@ Running from SD avoids the jitter and timing problems that can happen when strea
 
 Ray5 Pilot is designed around upload, SD file management, framing, and start/control workflows.
 
+Pilot is not the separate LightBurn TCP/virtual-COM bridge. Do not send Tibbo/raw GRBL traffic to Pilot's browser server or Ray5 HTTP port 8848. Configure only the HTTP/WebSocket upstream in Pilot; use the separate bridge project if you need serial/TCP emulation.
+
 ## Overlay workflow
 
 1. Calibrate the camera overlay.
@@ -26,6 +28,14 @@ Ray5 Pilot is designed around upload, SD file management, framing, and start/con
 4. Align your artwork to the camera snapshot.
 5. Export laser G-code.
 6. Import/upload/run through Ray5 Pilot.
+
+Confirm snapshot dimensions, disable Output for its layer, and lock the image before exporting. A reference image is not part of the engraving. Keep the camera fixed and recheck alignment when material height changes.
+
+## Watched-folder workflow
+
+Set **Settings > Jobs & Files > Imported Jobs** to distinct watched/imported directories. Export `.gcode`, `.gc`, or `.nc` to the watched folder and wait for stable-file import and safety validation. Check whether deleting the watched source after import is enabled before depending on that folder as an archive.
+
+Use that imported row's **Frame**, then **Upload** to defer running or **Upload + Run** to start intentionally. SD **Start** is for a file already stored on the machine; it is not a local path. These actions remain available in Workspace below the camera and in the wider Jobs & SD Files view.
 
 ## Filename tips
 

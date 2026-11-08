@@ -8,15 +8,25 @@ Open it at:
 http://127.0.0.1:5050
 ```
 
-## Dashboard sections
+## Dashboard navigation and layout
 
-- **Timelapse** — start/stop timelapse, view saved videos, recover frame sessions.
-- **Status** — live Ray5 state, position, laser, pump, connection, system check, update status.
-- **Video / Camera** — camera stream, overlay snapshots, camera test, calibration, popout video.
-- **Manual Controls** — jog, home, center, air assist, pause, resume, stop, unlock, test fire.
-- **Imported Jobs** — import local G-code files, upload, frame, run.
-- **SD Card Files** — list, refresh, start, frame, download, delete Ray5 SD files.
-- **Live Console** — read console log and optionally send manual commands.
+- **Workspace**: Camera & Overlay on the left, Manual Controls beside it, Connection Status below the controls, and job actions below the camera. Live Console stays below the workspace. Narrow screens stack these areas.
+- **Jobs & SD Files**: a wider view of the same Imported Jobs and SD Card Files tabs, with selection, upload, and deletion tools.
+- **Camera & Alignment**: a larger view of the same camera card, snapshot controls, and expandable Video & alignment tools.
+- **Timelapse**: recording, saved-video playback, deletion, recoverable sessions, and frame cleanup.
+- **Console & Diagnostics**: command history/sender and expanded machine/system details, including reported coordinates when available.
+
+Switching views preserves existing controls, inputs, file selections, and the camera element. It does not start a job or write settings.
+
+## Job and safety controls
+
+Imported Jobs are local copies: **Frame**, **Upload**, **Upload + Run**, and **Delete** act on that row's file. Upload alone never means start. SD Card Files are already on the Ray5; **Start** uses the machine filename/path, not an imported-job selection. Availability of other SD tools depends on configuration and firmware.
+
+**Stop Job** stays in the top action bar across views. Alarm/unlock and communication-loss recovery warnings remain accessible. Stop can cancel unsent frame commands, but cannot retract motion already accepted upstream or replace a physical emergency stop.
+
+Manual Controls retain the eight-direction X/Y pad, diagonal arrows, Home, Center, preset movement, pump control, pause/resume, unlock, and expandable laser-test controls. Test Fire emits light; keep it disabled unless actively needed with appropriate safety precautions.
+
+Below the camera, use **Take Snapshot**, **Open Folder**, **Open Latest**, or **Open Raw**. Reload, Test Camera, Calibrate Overlay, Open Video, and video enable/disable are under **Video & alignment tools**.
 
 ## Normal use flow
 
@@ -43,7 +53,7 @@ Before using Dashboard controls, read:
 | Problem | Check |
 |---|---|
 | Dashboard loads but Ray5 is offline | Ray5 IP in Settings, Ray5 power, same network |
-| Buttons do nothing | App may be offline, locked out, or command blocked |
+| Buttons do nothing | Read the displayed backend error; check connection, Alarm, and safety lockout before assuming a UI fault |
 | Status is stale | WebSocket settings and port 8849 |
 | SD list does not refresh | Ray5 may be busy, in lockout, or SD API not responding |
 | Camera is blank | Camera URL, video enabled, camera reachable |

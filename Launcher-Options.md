@@ -4,6 +4,8 @@ This page explains the ways to start Ray5 Pilot on Windows, Linux, and macOS.
 
 All launch methods start the same app. The launcher only changes how Ray5 Pilot is opened and how the Python environment is prepared.
 
+Python 3.10+ must already be installed and available on PATH. The EXE is not a standalone bundled application. Keep the complete extracted folder together. First startup needs internet access for dependencies; the Windows BAT currently checks/upgrades pip and installs requirements on every launch.
+
 ## Option 1: Manual Python launch
 
 Use this when troubleshooting because the console stays visible.
@@ -11,8 +13,14 @@ Use this when troubleshooting because the console stays visible.
 Open Command Prompt or PowerShell inside the Ray5 Pilot folder and run:
 
 ```cmd
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+if not exist config.json copy config.example.json config.json
 python app.py
 ```
+
+On later starts, activate the existing `.venv` and run `python app.py`. A manual launch does not install dependencies or automatically open the browser. Do not overwrite a personal config with the example.
 
 Then open:
 
@@ -34,6 +42,8 @@ Use this for normal Windows startup when you want a simple double-click launcher
 
 The BAT launcher is useful because it shows startup errors in a console window. If the browser does not open or the app fails to start, read the BAT window first.
 
+It creates `.venv` when missing, activates it, checks/upgrades pip, installs `requirements.txt`, creates `config.json` only if absent, opens the default browser, and runs `app.py` from that environment. Dependency failures stop startup with an error; Python itself is not installed by the BAT.
+
 ## Option 3: EXE launcher
 
 Some releases include:
@@ -43,6 +53,8 @@ Ray5 Pilot.exe
 ```
 
 The EXE is a convenience launcher. It does not replace the Ray5 Pilot source files and does not change how the laser is controlled.
+
+The current EXE delegates to `Start_Ray5_Pilot.bat`, sharing the same `.venv` and dependency setup. An older EXE may still launch a global Python directly. For `ModuleNotFoundError: No module named 'cv2'`, use the BAT from the extracted folder, or install requirements/run with `.venv\Scripts\python.exe`. Merely installing OpenCV into a different interpreter will not repair an old EXE's interpreter choice.
 
 ## Option 4: Linux/macOS shell launcher
 
@@ -123,3 +135,11 @@ If Ray5 Pilot will not start, use manual Python launch first. It gives the clear
 If two browser tabs open, check whether both the launcher and the app are opening the browser. Use only one auto-open behavior.
 
 If the app starts but cannot reach the Ray5, the launcher is not the problem. Go to [Status Card](Status-Card), [Settings](Settings), and [Troubleshooting](Troubleshooting).
+
+### Browser address and readiness
+
+The supplied launchers open `http://127.0.0.1:5050` before the server is guaranteed ready. If the first page fails, wait for the Flask startup message and reload. If you changed `web_ui.port`, open that configured URL manually; the current launcher's browser URL is still fixed at 5050. On macOS the shell helper only auto-opens when `xdg-open` is available, so opening the URL manually may be necessary.
+
+Do not start a second copy on a port already used by your working Pilot. A clean-install test should use a separate extracted folder, fresh `.venv`, sanitized config, and another port, with the test copy's browser URL adjusted accordingly.
+
+Packaging, checksum, and extracted-page checks passed for the current working copy. A complete fresh Windows EXE dependency-install/browser-launch test has not yet completed; do not infer that result from packaging tests. These documentation changes do not publish a new release.

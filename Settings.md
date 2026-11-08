@@ -12,9 +12,25 @@ Use the top navigation:
 Settings
 ```
 
-Save changes with **Save Config** at the bottom of the page.
+Save with **Save settings** in the bottom save bar. Switching categories keeps pending edits. **Discard changes** restores the last loaded or successfully saved values; a save error leaves edits pending so you can retry. Changing the Web UI host/port requires a restart.
 
-## Settings cards
+## Category navigation
+
+| Category | What it controls |
+|---|---|
+| Connection | Ray5 host/HTTP connection and live WebSocket status |
+| Camera & Alignment | Camera connection, deskew/postprocess, overlay alignment, snapshots/history |
+| Jobs & Files | Watched/imported folders, upload compatibility, SD file behavior |
+| Motion & Framing | Workspace limits, frame defaults, jog and preset values |
+| Safety & Job Control | Test-fire limits, Stop/recovery, G-code scanner, console confirmations |
+| App & Updates | Pilot's Web UI, timelapse, support and update checks |
+| Advanced | Diagnostic logging and status-source options |
+
+On small screens the category buttons wrap above the settings. Less-used options are in expandable groups. Every category changes Pilot's local config; GRBL and ESP32 remain separate device-settings pages.
+
+## Field reference
+
+The following names describe the groups inside those categories, not separate navigation pages.
 
 ### Ray5 Network
 
@@ -22,7 +38,7 @@ Use this for the Ray5 IP/host and connection settings.
 
 Check this card when the Status card says the Ray5 is offline or HTTP is not reachable.
 
-This card also includes WebSocket ping tuning:
+WebSocket ping tuning is under **Connection > Live machine status > Advanced connection tuning**:
 
 - **WebSocket Ping Interval** — automatic WebSocket ping interval in seconds. Use `0` to disable automatic pings.
 - **WebSocket Ping Timeout** — seconds to wait for a WebSocket ping response when pings are enabled.
@@ -33,7 +49,7 @@ The default ping interval is `0`, which keeps automatic WebSocket pings disabled
 
 Controls the Ray5 Pilot web server host and port.
 
-This card also includes **Active Job Poll Interval**, which controls how often Ray5 Pilot polls status while the machine is running, holding, jogging, or door-active. The default is `4.0` seconds.
+**Active Job Poll Interval** is under **Connection > Live machine status > Advanced connection tuning**, not Web UI. It controls status polling while running, holding, jogging, or door-active; the default is `4.0` seconds.
 
 Recommended local-only host:
 
@@ -63,6 +79,15 @@ Useful settings include:
 - DPI
 - Overlay guides
 - Cross, border, and corner marks
+- Rotation: `90` is counter-clockwise; `270` is clockwise.
+
+Final pixels and DPI determine the intended imported size: `pixels / DPI * 25.4` gives millimeters. For example, 1700 pixels at 143.93 DPI is approximately 300 mm. Verify the image size in the laser software; DPI metadata is not a substitute for geometric calibration.
+
+When physical overlay width/height are configured, Pilot derives output DPI from those dimensions. Check those fields as well as postprocess DPI when troubleshooting import scale.
+
+### Snapshots & History
+
+Under **Camera & Alignment**, select the output folder and whether timestamped history is saved. The default folder is `camera_captures/`. With history enabled, `keep_last: 0` means unlimited timestamped history. Capture-time retention never removes the two latest images, but **startup cleanup is separate and can remove old/latest snapshots**. Save any images you need to keep elsewhere before restarting. Cleanup-on-capture applies when history is off.
 
 ### Camera Overlay Alignment
 
@@ -81,6 +106,8 @@ Use this if files are not appearing in Imported Jobs or if the watched folder is
 Controls generated frame behavior.
 
 Frame settings affect how Ray5 Pilot moves around the job bounds for preview/framing. Keep workspace min/max correct so framing stays inside the usable bed.
+
+Review frame margin and feed before moving. Invalid/nonfinite numbers and nonpositive feeds are rejected. Parsed bounds are a convenience, not proof that arbitrary G-code stays inside the machine limits.
 
 ### Manual Controls
 
@@ -158,7 +185,7 @@ Subprotocol: arduino
 
 Keep debug status logging off unless troubleshooting because it can create noisy logs.
 
-For long-job stability, Ray5 Pilot can reduce background load by slowing active-job polling and disabling automatic WebSocket pings. The main user-facing controls for those values are in the **Web UI** and **Ray5 Network** cards.
+For long-job stability, slow active-job polling and keep automatic WebSocket pings disabled unless troubleshooting. These controls are together under **Connection > Live machine status**.
 
 ### Live Console
 
@@ -181,13 +208,13 @@ Keep test fire disabled unless you are actively using it. Test fire still emits 
 
 Shows project links and update state.
 
-Use GitHub Issues for bugs and feature requests. Use the update area to check and apply published releases.
+Use GitHub Issues for bugs and feature requests. **App & Updates** checks published releases independently of loading/saving settings. Applying updates is blocked during machine activity, uploads, timelapse recording/saving, communication-loss lockout, and laser-test activity. See [Updates](Updates) for backup, recovery, and preservation limits.
 
 ## Troubleshooting Settings
 
 | Problem | Fix |
 |---|---|
-| Changes do not apply | Click Save Config, then refresh Dashboard |
+| Changes do not apply | Click Save settings, read any validation error, then refresh Dashboard; restart for Web UI host/port changes |
 | App cannot reach Ray5 | Check Ray5 Network IP/host |
 | Camera does not work | Check Camera URL, then run Test Camera |
 | Live status not working | Check Status / Live Status WebSocket settings |
