@@ -142,4 +142,4 @@ The supplied launchers open `http://127.0.0.1:5050` before the server is guarant
 
 Do not start a second copy on a port already used by your working Pilot. A clean-install test should use a separate extracted folder, fresh `.venv`, sanitized config, and another port, with the test copy's browser URL adjusted accordingly.
 
-Packaging, checksum, and extracted-page checks passed for the current working copy. A complete fresh Windows EXE dependency-install/browser-launch test has not yet completed; do not infer that result from packaging tests. These documentation changes do not publish a new release.
+Packaging, checksum, and extracted-page checks are part of V1.2.5 validation. A complete fresh Windows EXE dependency-install/browser-launch test has not yet completed; do not infer that result from packaging tests. Python and the complete extracted folder remain required.

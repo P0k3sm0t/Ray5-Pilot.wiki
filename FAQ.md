@@ -122,9 +122,9 @@ Pilot is the file-based controller, not the separate LightBurn serial/TCP bridge
 
 Local config/runtime folders are protected, but startup cleanup still applies. File rollback cannot undo pip changes or guarantee recovery from power/disk failure. Updates are blocked during unsafe activity. Back up local changes and see [Updates](Updates).
 
-## Is this a new release?
+## Which version do these pages describe?
 
-No. These pages describe current working-copy changes while `VERSION` remains `1.2.4`. The documentation update does not publish a release; older ZIPs may not include the new workflows/fixes.
+These pages describe **V1.2.5**, including the organized pages, complete GRBL reads, Stop fixes, and updater/packaging hardening. Older ZIPs may not include these workflows. Check [Updates](Updates) and the release summary before installing.
 
 ## Can I use the emulator?
 

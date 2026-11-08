@@ -4,7 +4,7 @@ Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It conn
 
 Ray5 Pilot is not a design program. Make your laser file in LightBurn, LaserGRBL, or another GRBL-compatible laser tool, then use Ray5 Pilot to upload, frame, run, monitor, and manage the job.
 
-This wiki describes the current working copy, including changes not yet published. The application version remains `1.2.4`; this documentation update is not a new release. Older downloaded builds and screenshots may have a different layout.
+This wiki describes Ray5 Pilot **V1.2.5**. Older downloaded builds and screenshots may have a different layout. See [Updates](Updates) for installation, validation, and recovery limits.
 
 The Dashboard now has Workspace, Jobs & SD Files, Camera & Alignment, Timelapse, and Console & Diagnostics views. Manual Controls sit beside the camera in Workspace, with Connection Status below the controls and job actions below the camera. Stop Job remains available in the top action bar.
 
