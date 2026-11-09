@@ -45,6 +45,10 @@ Some Ray5 firmware obeys Ctrl-X but returns HTTP 200 with the bare body `Error`.
 
 Soft reset can leave Alarm/locked state. Use Unlock/Home only after confirming safe travel; do not expect motion to resume automatically. When configured to force laser off before jogging, a failed `M5` prevents the jog. Invalid/nonfinite distances and feeds are rejected.
 
+## Air assist status in V2.0.0
+
+Air On/Air Off still send the configured commands (normally M8/M9). Cached accessory reports older than the last command cannot undo the requested state. Once accessory reporting is observed, a fresh report with no `A:F` confirms Off, instead of leaving a stale On indicator that appears to require a second click. No blind duplicate M9 was added. Controller flags are not an electrical measurement; inspect the physical pump safely if it disagrees.
+
 ## Troubleshooting
 
 | Problem | Check |

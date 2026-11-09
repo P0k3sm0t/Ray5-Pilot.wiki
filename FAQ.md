@@ -60,6 +60,14 @@ It is a conservative safety state. If Ray5 Pilot loses communication while a job
 
 SD refresh pauses during active/busy states, uploads, running jobs, holds, jogs, door state, or communication-loss safety lockout. This protects the Ray5 from extra SD API requests while busy.
 
+## Can I frame a file already on the Ray5 SD card?
+
+Yes, in **V2.0.0 and later**. Open **Ray5 SD Files**, wait for fresh online Idle status, refresh, then choose the file row's **Frame** and confirm movement. Pilot must successfully retrieve its actual G-code through the native download or read-only `[ESP221]`. It generates a laser-off rectangle; it does not run the engraving or substitute a same-named local file. Failed reads/validation block motion. See [SD Card Files](SD-Card-Files).
+
+## Why does SD listing work but Frame report a download error?
+
+A listing only proves the filenames are accessible. Some firmware returns HTTP 200 HTML instead of file contents at `/SD/`; Pilot then tries `[ESP221]` without running the file. If both reads fail, Frame stays unavailable. Fix the shown error and Refresh SD Files to retry. Do not use guessed bounds or a filename match.
+
 ## Why does Pause or Resume not show a normal `ok`?
 
 Pause and Resume use GRBL real-time commands. These may not return normal `ok` text even when the controller obeys them.
@@ -86,11 +94,21 @@ Check the camera URL in Settings, then use Test Camera. Also confirm the camera 
 
 **Open Raw** opens the unprocessed camera frame.
 
+## What changed on the camera pop-out and calibration pages?
+
+The V2.0.0 refresh adds the shared Pilot theme and mobile-friendly layouts. Open Video shows Connecting/Live/unavailable feedback and Refresh Stream/Close controls; it is view-only. Calibrate Overlay has an embedded or separate-window raw-image workspace, four ordered corner coordinates, and processing guidance. Reset clears only draft points; Save Calibration writes four points to local config. Capture a new snapshot afterward to see the correction. See [Video and Camera](Video-and-Camera) and [Camera Overlay Calibration](Camera-Overlay-Calibration).
+
 ## Why can live video work but snapshot or timelapse fail?
 
 Live preview, manual snapshot, and timelapse can use different capture paths depending on what is available. Newer Ray5 Pilot versions try to use the latest live preview frame first for snapshots and timelapse. If no fresh live frame is available, Ray5 Pilot falls back to the configured camera capture method, such as HTTP snapshot, ffmpeg, or OpenCV.
 
 Disabling preview does not disable the camera feature. A working cache does not prove fallback capture works; check camera availability, capture method, and ffmpeg on PATH.
+
+In V2.0.0, Dashboard/pop-out viewers share one source reader and keep its latest-frame cache warm during handoff. Successful timelapse frames clear a previous transient error. If recording still fails, inspect the actual capture/build error; ffmpeg MP4 generation and camera availability remain separate requirements.
+
+## Why did Air Off appear to need two clicks?
+
+An older cached `A:F` status could overwrite the requested Off state, while the later all-accessories-off report omitted `A` and was ignored. V2.0.0 ignores pre-command reports and recognizes fresh Off reports. A pump-only hardware check confirmed one M9 cleared the controller flag; no duplicate-command workaround was added. Verify the physical pump safely if it disagrees with the controller.
 
 ## Why were snapshots removed?
 
@@ -116,7 +134,7 @@ Ray5 Pilot may detect signs of 3D-printer slicer G-code, such as hotend/bed temp
 
 For most jobs, use SD upload/start. SD running is usually smoother and avoids network streaming jitter.
 
-Pilot is the file-based controller, not the separate LightBurn serial/TCP bridge. Export `.gcode`, `.gc`, or `.nc`; Frame uses imported bounds, Upload stores without starting, and Upload + Run starts intentionally. Do not send raw Tibbo/GRBL data to the HTTP/API port.
+Pilot is the file-based controller, not the separate LightBurn serial/TCP bridge. Export `.gcode`, `.gc`, or `.nc`; Imported Jobs Frame uses local imported bounds, Upload stores without starting, and Upload + Run starts intentionally. The SD Frame action reads the selected machine file instead. Do not send raw Tibbo/GRBL data to the HTTP/API port.
 
 ## Will the updater undo every failure?
 
@@ -124,7 +142,7 @@ Local config/runtime folders are protected, but startup cleanup still applies. F
 
 ## Which version do these pages describe?
 
-These pages describe **V1.2.5**, including the organized pages, complete GRBL reads, Stop fixes, and updater/packaging hardening. Older ZIPs may not include these workflows. Check [Updates](Updates) and the release summary before installing.
+These pages describe **V2.0.0**, including SD framing, shared camera streaming, refreshed camera tools, cached startup, pump-status fixes, and the existing GRBL/Stop/updater safeguards. Older ZIPs may lack those additions. Check [Updates](Updates) and the release summary before installing.
 
 ## Can I use the emulator?
 

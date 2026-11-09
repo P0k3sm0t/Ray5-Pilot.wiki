@@ -4,9 +4,11 @@ Ray5 Pilot is a local web controller for the Longer Ray5 laser engraver. It conn
 
 Ray5 Pilot is not a design program. Make your laser file in LightBurn, LaserGRBL, or another GRBL-compatible laser tool, then use Ray5 Pilot to upload, frame, run, monitor, and manage the job.
 
-This wiki describes Ray5 Pilot **V1.2.5**. Older downloaded builds and screenshots may have a different layout. See [Updates](Updates) for installation, validation, and recovery limits.
+This wiki describes Ray5 Pilot **V2.0.0**: SD-file framing, shared camera streaming for pop-out/timelapse, refreshed camera tools, cached startup, and audited stability fixes. Older builds and screenshots may differ. See [Updates](Updates) for installation, validation, and recovery limits.
 
 The Dashboard now has Workspace, Jobs & SD Files, Camera & Alignment, Timelapse, and Console & Diagnostics views. Manual Controls sit beside the camera in Workspace, with Connection Status below the controls and job actions below the camera. Stop Job remains available in the top action bar.
+
+The [SD Frame](SD-Card-Files) action retrieves the actual selected machine file before generating a confirmed laser-off rectangle; it cannot use a local filename match. The updated [Live Camera](Video-and-Camera) and [Calibration](Camera-Overlay-Calibration) pages share Pilot's theme and provide clearer status, corner selection, and save/reset guidance.
 
 Ray5 Pilot can be run on Windows, Linux, and macOS when Python and the required packages are available. Windows users can use the BAT/EXE launchers or run manually with Python. Linux/macOS users can use `start-ray5-pilot.sh` or run `python3 app.py` manually. See [Launcher Options](Launcher-Options) for the best startup method for your operating system.
 

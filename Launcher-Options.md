@@ -132,14 +132,16 @@ You can create a desktop shortcut to the BAT, EXE, or shell launcher. Keep the s
 
 If Ray5 Pilot will not start, use manual Python launch first. It gives the clearest error output.
 
-If two browser tabs open, check whether both the launcher and the app are opening the browser. Use only one auto-open behavior.
+In V2.0.0 only the app opens the browser after readiness; do not add another browser-open command to a custom launcher. Disable **Settings > App & Updates > Web UI > Open browser on startup** for headless use.
 
 If the app starts but cannot reach the Ray5, the launcher is not the problem. Go to [Status Card](Status-Card), [Settings](Settings), and [Troubleshooting](Troubleshooting).
 
 ### Browser address and readiness
 
-The supplied launchers open `http://127.0.0.1:5050` before the server is guaranteed ready. If the first page fails, wait for the Flask startup message and reload. If you changed `web_ui.port`, open that configured URL manually; the current launcher's browser URL is still fixed at 5050. On macOS the shell helper only auto-opens when `xdg-open` is available, so opening the URL manually may be necessary.
+The app opens the configured host/port once an HTTP readiness check succeeds. Loopback is used for browser access when the server binds to all interfaces. Set `web_ui.open_browser_on_start: false` to disable automatic opening. If the OS has no usable browser, open the configured URL manually.
+
+The BAT and shell launcher use `tools/prepare_environment.py` to cache successful setup in `.venv`. Unchanged requirements, package versions, and valid imports skip pip/network setup. Missing/broken/changed dependencies trigger setup again. Python must already be installed; the first install needs network access. The launcher no longer forces a pip upgrade on every start.
 
 Do not start a second copy on a port already used by your working Pilot. A clean-install test should use a separate extracted folder, fresh `.venv`, sanitized config, and another port, with the test copy's browser URL adjusted accordingly.
 
-Packaging, checksum, and extracted-page checks are part of V1.2.5 validation. A complete fresh Windows EXE dependency-install/browser-launch test has not yet completed; do not infer that result from packaging tests. Python and the complete extracted folder remain required.
+Packaging, checksum, updater extraction, and offline page checks are part of V2.0.0 validation. A clean installation on a different physical Windows PC is still not established by local tests. Python and the complete extracted folder remain required.

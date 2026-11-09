@@ -35,7 +35,7 @@ Use the interpreter that runs Pilot. The current Windows EXE calls the BAT to cr
 
 Create `.venv` with `python -m venv .venv` first if missing. The EXE does not install Python itself. Installing packages into another global interpreter does not fix this environment.
 
-The launcher's browser URL is fixed at 5050 and can open before Flask is ready. Wait for startup, then reload. If the Web UI port changed, open that port manually. Do not close a working Pilot just to run an isolated test on its port.
+V2.0.0 opens the configured browser address once the server is ready. Check `web_ui.open_browser_on_start` if no tab opens; if the OS cannot launch a browser, open that port manually. Repeat launches use cached dependency checks, but a changed/broken environment still needs repair. Do not close a working Pilot just to run an isolated test on its port.
 
 If the Linux/macOS launcher says `Permission denied`, run:
 
@@ -80,6 +80,18 @@ Check:
 - SD card is inserted and readable by the Ray5.
 - SD auto-refresh is not paused due to busy state or safety lockout.
 - SD file actions are enabled in Settings if needed.
+
+## SD Frame is missing or unavailable (V2.0.0 feature)
+
+SD-file framing requires V2.0.0 or later. After installing changed app files, restart Pilot, refresh the browser, and refresh **Ray5 SD Files**. Eligible `.gc`, `.gcode`, and `.nc` rows show Frame; protected folders and unsupported files do not.
+
+Frame requires a live WebSocket **Idle** report within five seconds and is blocked while offline/stale, alarmed, running/held/homing, locked out, or busy with a laser test/update/transfer. A disabled button is not evidence of a broken click handler. Read the status/error first.
+
+An SD listing is not a download. Pilot tries `/SD/<exact-path>` first, then read-only `[ESP221]/<exact-path>` through `/command?plain=...` if the native read is unavailable. HTTP 200 with HTML is rejected, not parsed as G-code. `[ESP221]` reads contents; `[ESP220]` runs a job and is not used for framing.
+
+If neither read returns usable G-code, no frame motion is sent. There is no automatic local-copy or filename-match fallback. Fix the read error, then **Refresh** SD Files to retry a previously unavailable file. Size/time limits, interrupted transfers, safety-scan rejection, missing bounds, and invalid workspace limits also block framing; do not override them with guessed bounds. See [SD Card Files](SD-Card-Files).
+
+**Frame sent** means the generated laser-off commands were accepted. Keep watching until Idle returns. Stop can cancel unsent moves, not retract moves already accepted by firmware. It does not replace a physical emergency stop.
 
 ## Upload fails
 
@@ -130,6 +142,10 @@ Read the backend error before assuming a JavaScript failure. With laser-off-befo
 
 Stop normally sends `M5` then Ctrl-X. Some Ray5 firmware returns HTTP 200 plus bare `Error` for an accepted reset; the current Stop path handles only that narrow quirk. HTTP errors, timeouts, prefixed firmware errors and `M5` failures remain failures. Inspect the physical machine first; soft reset may need Unlock/Home afterward. Stop cancels unsent batch commands, but cannot undo accepted motion or replace a physical emergency stop.
 
+## Air Off appears to need two clicks
+
+Update to V2.0.0 and restart Pilot. Older status tracking could restore On from a cached pre-M9 report and ignore the later status with no accessory field. Pilot now ignores older reports and recognizes fresh all-accessories-off after support has been observed. The hardware test confirmed a single M9 removed `A:F`; no duplicate M9 workaround was added. If the physical pump stays on despite a fresh Off report, inspect the relay/firmware/electrical setup safely rather than assuming the display proves pump state.
+
 ## GRBL read is incomplete
 
 Use **GRBL > Read from Ray5** while idle and inspect Diagnostics. The collector requires a trailing acknowledgement, settled payload, core settings and the last complete same-device key set. It retries once; an incomplete read fails rather than producing a partial successful backup. Do not change firmware values, reset or home merely to repair a read timeout.
@@ -153,6 +169,20 @@ If live video works but snapshots fail, confirm the app was fully restarted afte
 If ffmpeg errors mention authentication, check the RTSP username/password and special characters. Ray5 Pilot keeps the configured URL unchanged and handles fallback encoding at runtime, but the camera must still accept the credentials.
 
 Disable Video stops preview, not snapshots. Without a fresh cached frame, capture needs the configured fallback. ffmpeg must be on PATH for ffmpeg capture; pip requirements do not install that executable. Close unused viewers if the camera has too many connections.
+
+## Camera pop-out or calibration page problems (V2.0.0 page refresh)
+
+The refreshed camera pages share Pilot's theme and responsive controls. If the old page is cached after changed files are installed, restart Pilot and reload the page. No firmware setting changes are needed for the page styling.
+
+- **Pop-out says unavailable/disabled:** confirm Enable Video and camera connectivity in the Dashboard, then choose **Refresh Stream**. Close unused viewers if the camera cannot handle more connections. The pop-out is view-only; use Dashboard controls for the machine.
+- **Timelapse error during pop-out handoff:** V2.0.0 shares the camera reader instead of opening a separate connection per viewer. A successful later frame clears a transient error. Check capture fallback and ffmpeg build errors separately; external camera apps can still consume connections.
+- **Close/Esc does not close a manually opened tab:** browser scripts may only close windows they opened. Use the normal browser close control or **Back to Dashboard**.
+- **Calibration has no image:** choose **Take Snapshot**, then **Reload Image** if needed. Calibration uses `latest_raw.jpg`, not the corrected `latest.jpg`.
+- **Reset seems not to persist:** Reset only clears the current draft. Pick four replacement corners in top-left, top-right, bottom-right, bottom-left order and choose **Save Calibration** to replace saved points.
+- **Capture/Save reports an error:** resolve the displayed failure and retry. A failed save is not confirmation that new points were stored. If camera settings could not load, resolve that first.
+- **Processed output did not change after Save:** take a new Dashboard snapshot and open Latest; saving points does not regenerate the existing image automatically.
+
+See [Camera Overlay Calibration](Camera-Overlay-Calibration) for the full workflow. Calibration changes local camera processing, not GRBL settings or machine coordinates.
 
 ## Snapshots disappeared
 

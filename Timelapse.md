@@ -47,6 +47,8 @@ A manual start is rejected while Idle/offline; it is not a way to record a stati
 
 When the live preview is active, timelapse capture can use the latest live preview frame first. This reduces extra camera/RTSP connections during a job. If no fresh live frame is available, Ray5 Pilot falls back to the configured camera capture method.
 
+V2.0.0 shares one reader across Dashboard/pop-out viewers of the same source, keeping the latest-frame cache warm during handoff. Popping out video does not intentionally stop recording. Successful capture clears a previous transient recording error. RTSP opens/reads are bounded; failed sources still need reconnection or working configured fallback. External camera apps use separate connections.
+
 Processed timelapse frames use the same overlay processing path used by normal processed snapshots. Raw timelapse frames preserve the camera frame without overlay correction.
 
 Frames are stored in the timelapse session, not over `camera_captures/latest.jpg` or `latest_raw.jpg`. Stop/save/video building runs in the background; wait for completion before closing Pilot. A final parked-head capture delay applies to normal completion, not a guarantee that an interrupted job finished.
@@ -71,3 +73,4 @@ Do not delete session frames before a successful recovery/playback check. Update
 | No final parked-head shot | Increase Final frame delay |
 | Saved video missing | Check recoverable sessions |
 | Wrong view captured | Change image source in Settings |
+| Recording fails after Open Video | Use V2.0.0 shared streaming, check the actual capture error and ffmpeg availability, and close unused external camera viewers. A successful later frame clears transient errors |

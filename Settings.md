@@ -49,6 +49,8 @@ The default ping interval is `0`, which keeps automatic WebSocket pings disabled
 
 Controls the Ray5 Pilot web server host and port.
 
+**Open browser on startup** (`web_ui.open_browser_on_start`) opens the configured address once the server is ready. Disable it for headless use; restart Pilot to apply. The V2.0.0 launchers no longer open a second hardcoded 5050 tab.
+
 **Active Job Poll Interval** is under **Connection > Live machine status > Advanced connection tuning**, not Web UI. It controls status polling while running, holding, jogging, or door-active; the default is `4.0` seconds.
 
 Recommended local-only host:
@@ -108,6 +110,8 @@ Controls generated frame behavior.
 Frame settings affect how Ray5 Pilot moves around the job bounds for preview/framing. Keep workspace min/max correct so framing stays inside the usable bed.
 
 Review frame margin and feed before moving. Invalid/nonfinite numbers and nonpositive feeds are rejected. Parsed bounds are a convenience, not proof that arbitrary G-code stays inside the machine limits.
+
+The SD Frame action shares `framing.margin_mm`, `framing.feedrate`, and machine workspace limits with the existing planner, but always enforces laser-off framing and workspace validation. It also requires a successful read of the actual SD file and fresh live Idle status. Disabling an imported-frame validation setting does not bypass these SD checks. See [SD Card Files](SD-Card-Files). Calibration-page presentation changes do not change these settings or machine coordinates.
 
 ### Manual Controls
 

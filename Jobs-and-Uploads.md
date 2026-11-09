@@ -67,6 +67,8 @@ The configured prefix scan is bounded; even one compact extrusion move can rejec
 
 Frame uses the imported job's parsed bounds and configured margin/feed, with laser-off commands by default. Modal XY-only moves and inch conversion are supported; coolant `M9` does not disable laser-state tracking. Bounds still are not a full interpreter for macros, subprograms, work-coordinate transforms, or every arc mode. Read any approximate-bounds warning and verify on the machine before burning. Stop interrupts unsent frame lines; firmware-accepted movement cannot be retracted.
 
+**V2.0.0:** [SD Card Files](SD-Card-Files) also has a Frame action for eligible machine files. It reads actual SD contents using the native download or read-only `[ESP221]`, then uses the shared planner with laser off and workspace validation enforced. It never frames an SD selection from a local filename match. Imported Jobs Frame remains the separate local-file workflow; Upload and Upload + Run are unchanged.
+
 ## Troubleshooting
 
 | Problem | Cause | Fix |
