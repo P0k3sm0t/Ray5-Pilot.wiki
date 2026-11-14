@@ -26,7 +26,7 @@ Use Workspace, Jobs & SD Files, Camera & Alignment, Timelapse, or Console & Diag
 
 ## Does the EXE install Python and everything else?
 
-No. Python must already be on PATH, and the complete extracted project must stay together. The current EXE calls the BAT to create `.venv`, install pip requirements, and run Pilot. ffmpeg is a separate system dependency for ffmpeg capture/MP4 output. An older EXE using global Python may still show missing `cv2`; use the updated BAT/environment. Packaging checks are not a completed clean-PC EXE-install test.
+No. Python must already be on PATH, and the complete extracted project must stay together. The current EXE calls the BAT to create `.venv`, install pip requirements, and run Pilot. Starting with V2.0.1, the launcher installs `imageio-ffmpeg` for camera fallback and MP4 encoding on supported platforms; PATH FFmpeg is still a fallback. An older EXE using global Python may still show missing `cv2`; use the updated BAT/environment. Packaging checks are not a completed clean-PC EXE-install test.
 
 ## Why is there no Machine Settings page?
 
@@ -102,7 +102,7 @@ The V2.0.0 refresh adds the shared Pilot theme and mobile-friendly layouts. Open
 
 Live preview, manual snapshot, and timelapse can use different capture paths depending on what is available. Newer Ray5 Pilot versions try to use the latest live preview frame first for snapshots and timelapse. If no fresh live frame is available, Ray5 Pilot falls back to the configured camera capture method, such as HTTP snapshot, ffmpeg, or OpenCV.
 
-Disabling preview does not disable the camera feature. A working cache does not prove fallback capture works; check camera availability, capture method, and ffmpeg on PATH.
+Disabling preview does not disable the camera feature. A working cache does not prove fallback capture works; check camera availability, the configured capture method, and the exact error Pilot reports.
 
 In V2.0.0, Dashboard/pop-out viewers share one source reader and keep its latest-frame cache warm during handoff. Successful timelapse frames clear a previous transient error. If recording still fails, inspect the actual capture/build error; ffmpeg MP4 generation and camera availability remain separate requirements.
 
@@ -142,7 +142,7 @@ Local config/runtime folders are protected, but startup cleanup still applies. F
 
 ## Which version do these pages describe?
 
-These pages describe **V2.0.0**, including SD framing, shared camera streaming, refreshed camera tools, cached startup, pump-status fixes, and the existing GRBL/Stop/updater safeguards. Older ZIPs may lack those additions. Check [Updates](Updates) and the release summary before installing.
+These pages describe **V2.0.1**, including timelapse recovery and playback fixes, alongside the SD framing, camera tools, and controller safeguards from V2.0.0. Check [Updates](Updates) and the release summary before installing.
 
 ## Can I use the emulator?
 

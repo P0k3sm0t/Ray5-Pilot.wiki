@@ -168,7 +168,7 @@ If live video works but snapshots fail, confirm the app was fully restarted afte
 
 If ffmpeg errors mention authentication, check the RTSP username/password and special characters. Ray5 Pilot keeps the configured URL unchanged and handles fallback encoding at runtime, but the camera must still accept the credentials.
 
-Disable Video stops preview, not snapshots. Without a fresh cached frame, capture needs the configured fallback. ffmpeg must be on PATH for ffmpeg capture; pip requirements do not install that executable. Close unused viewers if the camera has too many connections.
+Disable Video stops preview, not snapshots. Without a fresh cached frame, capture needs the configured fallback. In V2.0.1, rerun the launcher if FFmpeg is missing; it installs `imageio-ffmpeg` for supported platforms. System FFmpeg on PATH is an alternative. Close unused viewers if the camera has too many connections.
 
 ## Camera pop-out or calibration page problems (V2.0.0 page refresh)
 
@@ -206,7 +206,7 @@ Check:
 - Disk folder is writable.
 - Recoverable Sessions has frames available.
 
-Manual timelapse start requires fresh online **Run** status and is rejected while Idle. Ensure ffmpeg is available for MP4 creation and wait for background save/build before closing Pilot. Timelapse frames do not overwrite overlay snapshots.
+Manual timelapse start requires fresh online **Run** status and is rejected while Idle. Wait for background save/build before closing Pilot. If Pilot says **No frames captured**, troubleshoot the camera. If it reports an MP4 build error, preserve the session and try **Recover Video** after fixing the error. Manual recovery keeps the original frames. Timelapse frames do not overwrite overlay snapshots.
 
 If the live preview is active, timelapse should be able to use the live frame cache. If timelapse falls back to ffmpeg or OpenCV, check camera URL, RTSP transport, and ffmpeg availability.
 

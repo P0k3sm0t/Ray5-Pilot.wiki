@@ -42,11 +42,11 @@ When the live preview is active, Ray5 Pilot tries to save snapshots from the lat
 
 Processing can include perspective deskew, source offsets, scale/crop, rotation, final sizing, guide lines, fine alignment, and DPI metadata. The configured physical overlay dimensions are used to derive DPI when available; check the imported width/height in your laser software. It is a placement reference, not a calibrated motion or safety sensor.
 
-RTSP cannot be embedded directly in a normal browser. Pilot provides a browser MJPEG proxy; OpenCV is part of `requirements.txt`. RTSP snapshot fallback using ffmpeg also needs the ffmpeg executable on PATH; pip does not install that system executable.
+RTSP cannot be embedded directly in a normal browser. Pilot provides a browser MJPEG proxy using OpenCV. In V2.0.1, the launcher installs `imageio-ffmpeg` for configured FFmpeg snapshot fallback and MP4 encoding. On supported platforms it supplies the executable; system FFmpeg on PATH is a fallback.
 
 ## Video disabled and retention
 
-**Disable Video** stops the preview, not the camera feature. With the camera enabled, snapshots/timelapse can fall back to configured HTTP/ffmpeg/OpenCV capture. An unavailable fallback is shown as a capture error rather than successful stale imagery.
+**Disable Video** stops the preview, not the camera feature. With the camera enabled, snapshots/timelapse can fall back to configured HTTP/FFmpeg/OpenCV capture. An unavailable fallback is shown as a capture error rather than successful stale imagery. Playing a saved video does not change the saved preview setting. See [Timelapse](Timelapse) for playback and recovery.
 
 When snapshot history is off, only current outputs are kept after capture. With history on, `keep_last: 0` means unlimited timestamped files. Capture-time history pruning protects the latest processed/raw images. Startup cleanup is separate and can remove old/latest JPG/PNG images before optional startup capture, even when history is unlimited. Keep anything important outside the managed output folder.
 

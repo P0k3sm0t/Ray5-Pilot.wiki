@@ -34,6 +34,8 @@ Branch archives such as `main.zip` are not installed by the in-app updater.
 4. Reopen Settings and verify the version.
 5. Check Dashboard status before running jobs.
 
+For V2.0.1, the launcher installs the new `imageio-ffmpeg` dependency for camera fallback and timelapse encoding; internet access may be needed on the first run. Back up any existing `session_...` folders before updating and use **Recover Video** to retry old recordings. No firmware update is required.
+
 Applying is blocked during Run/Hold/Jog/Home/Door, uploads, active/armed/saving timelapse, communication-loss safety lockout, or laser-test activity. Duplicate install launches are blocked. Do not clear an alarm/lockout simply to force an update; verify the physical machine first.
 
 ## Validation and recovery
